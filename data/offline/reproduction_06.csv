@@ -1,0 +1,6 @@
+perte,modèle,annoncé,recalculé,écart,reproduit
+CE,SASRec Standard,0.091575,0.091575,0.0,True
+CE,SASRec Enrichi,0.091228,0.091228,0.0,True
+BCE,SASRec Standard,0.036781,0.036781,0.0,True
+BCE,SASRec Enrichi,0.013415,0.013415,0.0,True
+CE,BERT4Rec,0.085587,0.085587,0.0,True

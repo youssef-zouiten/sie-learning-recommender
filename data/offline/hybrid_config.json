@@ -1,0 +1,18 @@
+{
+  "transformer": "SASRec Standard",
+  "beta": 0.95,
+  "mmr_lambda": 0.4,
+  "candidates_per_source": 200,
+  "recent": 20,
+  "lsa_dim": 64,
+  "candidate_recall_validation": {
+    "sem": 0.1945,
+    "seq": 0.6195,
+    "union": 0.66
+  },
+  "latency_ms": {
+    "p50": 3.238184999645455,
+    "p95": 3.7420900508550403
+  },
+  "device": "cpu"
+}

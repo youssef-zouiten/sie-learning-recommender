@@ -1,0 +1,4 @@
+mode,HR@10,nDCG@10
+Transformer seul,0.0,0.0
+Sémantique seul,0.0205,0.011980746862639167
+Hybride (switching),0.0295,0.017953351866829583

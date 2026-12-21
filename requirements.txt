@@ -1,0 +1,10 @@
+# Dépendances d'exécution (PyTorch CPU est installé à part dans le Dockerfile).
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0,<3
+pandas>=2.0
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+torch>=2.2
+psycopg2-binary>=2.9

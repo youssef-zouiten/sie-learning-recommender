@@ -1,0 +1,84 @@
+{
+  "_doc": "Parcours progressifs. Chaque étape : ressources principales (items), ressources de remédiation (remediation) proposées si le quiz d'une ressource principale est < 50 %, et compétences visées. Une étape est « maîtrisée » quand au moins une ressource principale a un quiz >= 70 % ; « terminée » quand au moins une ressource principale est marquée terminée. Lire n'est jamais compter comme maîtriser.",
+  "paths": [
+    {
+      "path_id": "recsys",
+      "title": "Systèmes de recommandation : des bases à SASRec",
+      "theme": "Systèmes de recommandation",
+      "description": "Le parcours de la Piste 1 : du filtrage par contenu au projet pratique EdNet.",
+      "prerequisites": "Python, bases du machine learning, algèbre linéaire",
+      "steps": [
+        {"step": 1, "title": "Introduction aux systèmes de recommandation", "items": ["s3-001", "s3-020", "s3-002"], "remediation": ["s3-103", "s3-110"], "skills": "Vocabulaire et architecture d'un système de recommandation"},
+        {"step": 2, "title": "Filtrage basé sur le contenu", "items": ["s3-003"], "remediation": ["s3-305"], "skills": "Similarité cosinus, TF-IDF"},
+        {"step": 3, "title": "Filtrage collaboratif", "items": ["s3-004", "s3-005"], "remediation": ["s3-001"], "skills": "User-based et item-based CF"},
+        {"step": 4, "title": "Factorisation matricielle", "items": ["s3-006"], "remediation": ["s3-1604", "s3-004"], "skills": "Facteurs latents, régularisation"},
+        {"step": 5, "title": "Recommandation séquentielle", "items": ["s3-007", "r010"], "remediation": ["r021"], "skills": "Prédiction du prochain item, softmax"},
+        {"step": 6, "title": "Transformers", "items": ["r023", "s3-201", "s3-202"], "remediation": ["s3-205", "s3-204"], "skills": "Auto-attention, encodage positionnel"},
+        {"step": 7, "title": "SASRec", "items": ["r007"], "remediation": ["s3-202"], "skills": "Transformer causal pour la recommandation"},
+        {"step": 8, "title": "BERT4Rec", "items": ["r008", "s3-009"], "remediation": ["s3-302"], "skills": "Prédiction d'items masqués, reproductibilité"},
+        {"step": 9, "title": "Hybridation Cascade", "items": ["s3-010", "s3-018"], "remediation": ["s3-003", "s3-004"], "skills": "Justifier une hybridation"},
+        {"step": 10, "title": "MMR et diversification", "items": ["r009", "s3-011"], "remediation": ["s3-003"], "skills": "Re-ranking, ILD"},
+        {"step": 11, "title": "Métriques d'évaluation", "items": ["s3-012", "s3-013", "s3-014"], "remediation": ["s3-102", "s3-1601"], "skills": "nDCG, HR, MRR, protocole d'évaluation"},
+        {"step": 12, "title": "Projet pratique avec EdNet", "items": ["s3-015", "r036", "s3-016", "s3-017"], "remediation": ["s3-1405"], "skills": "Préparer, entraîner et évaluer un modèle séquentiel"}
+      ]
+    },
+    {
+      "path_id": "deep-nlp",
+      "title": "Deep Learning, NLP et Transformers",
+      "theme": "NLP et Transformers",
+      "description": "Des réseaux de neurones aux modèles de langage et au RAG.",
+      "prerequisites": "Python, algèbre linéaire, probabilités",
+      "steps": [
+        {"step": 1, "title": "Premiers pas en PyTorch", "items": ["r021", "s3-203"], "remediation": ["s3-1405"], "skills": "Tenseurs, autograd, boucle d'entraînement"},
+        {"step": 2, "title": "Fondements du deep learning", "items": ["s3-204", "s3-205"], "remediation": ["s3-103"], "skills": "Rétropropagation, architectures"},
+        {"step": 3, "title": "Représenter le texte", "items": ["s3-305", "s3-306"], "remediation": ["s3-1604"], "skills": "TF-IDF, embeddings"},
+        {"step": 4, "title": "Attention et Transformers", "items": ["r023", "s3-201"], "remediation": ["s3-202"], "skills": "Auto-attention"},
+        {"step": 5, "title": "Modèles pré-entraînés", "items": ["s3-302", "r030", "s3-303"], "remediation": ["s3-201"], "skills": "Pré-entraînement, fine-tuning, embeddings de phrases"},
+        {"step": 6, "title": "LLM, RAG et agents", "items": ["s3-501", "s3-401", "s3-503"], "remediation": ["s3-403"], "skills": "RAG, adaptation efficace, agents"}
+      ]
+    },
+    {
+      "path_id": "la-kt",
+      "title": "Learning Analytics et Knowledge Tracing",
+      "theme": "Learning Analytics",
+      "description": "Analyser les traces d'apprentissage et modéliser la maîtrise des compétences.",
+      "prerequisites": "Statistiques de base, pandas",
+      "steps": [
+        {"step": 1, "title": "Qu'est-ce que les learning analytics ?", "items": ["s3-701", "s3-702"], "remediation": ["s3-1201"], "skills": "Champ des LA"},
+        {"step": 2, "title": "Jeux de données éducatifs", "items": ["s3-703", "r036", "s3-804"], "remediation": ["s3-1405"], "skills": "Exploration de traces"},
+        {"step": 3, "title": "Knowledge tracing bayésien", "items": ["s3-901"], "remediation": ["s3-1602"], "skills": "BKT, notion de maîtrise"},
+        {"step": 4, "title": "Knowledge tracing profond", "items": ["s3-902", "s3-903", "s3-904"], "remediation": ["s3-204"], "skills": "DKT, SAKT, AKT"},
+        {"step": 5, "title": "Évaluer honnêtement", "items": ["s3-905", "s3-906"], "remediation": ["s3-102"], "skills": "Reproductibilité, métriques"},
+        {"step": 6, "title": "Publier et suivre la recherche", "items": ["s3-801", "s3-802", "s3-705"], "remediation": [], "skills": "Veille scientifique EDM / LAK"}
+      ]
+    },
+    {
+      "path_id": "mlops",
+      "title": "MLOps et déploiement d'un recommandeur",
+      "theme": "MLOps et déploiement",
+      "description": "De l'API FastAPI au registre de modèles sur Render et Neon.",
+      "prerequisites": "Python, ligne de commande",
+      "steps": [
+        {"step": 1, "title": "Construire une API", "items": ["r053", "s3-1503"], "remediation": [], "skills": "FastAPI, validation"},
+        {"step": 2, "title": "Données et SQL", "items": ["s3-1401", "s3-1404"], "remediation": ["s3-1405"], "skills": "SQL, transactions"},
+        {"step": 3, "title": "Conteneuriser", "items": ["r059", "s3-1504"], "remediation": [], "skills": "Docker"},
+        {"step": 4, "title": "Déployer", "items": ["s3-1505", "s3-1402"], "remediation": ["r059"], "skills": "Render, Neon, pooling"},
+        {"step": 5, "title": "Industrialiser le cycle de vie du modèle", "items": ["s3-1501", "s3-1502", "s3-1506", "s3-1403"], "remediation": ["s3-103"], "skills": "Entraînement continu, registre, monitoring"}
+      ]
+    },
+    {
+      "path_id": "ethique",
+      "title": "Éthique, équité et protection des données",
+      "theme": "Éthique et protection des données",
+      "description": "Cadres marocain et européen, équité et documentation des modèles.",
+      "prerequisites": "Aucun",
+      "steps": [
+        {"step": 1, "title": "Le cadre marocain : loi 09-08", "items": ["s3-1801"], "remediation": ["s3-1810"], "skills": "Droits des personnes, consentement"},
+        {"step": 2, "title": "Recommandations CNIL et AI Act", "items": ["s3-1802", "s3-1805", "s3-1810"], "remediation": ["s3-1804"], "skills": "Conformité dès la conception"},
+        {"step": 3, "title": "Gérer les risques", "items": ["s3-1806", "s3-1002"], "remediation": [], "skills": "Gestion des risques IA"},
+        {"step": 4, "title": "Mesurer l'équité", "items": ["s3-1807", "s3-1808"], "remediation": ["s3-1601"], "skills": "Critères d'équité"},
+        {"step": 5, "title": "Documenter et expliquer", "items": ["r050", "s3-1809", "s3-1901"], "remediation": ["s3-1905"], "skills": "Model Card, Datasheet, explicabilité"}
+      ]
+    }
+  ]
+}

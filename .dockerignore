@@ -1,0 +1,10 @@
+.env
+.git
+data/*.db*
+data/sources/__pycache__
+warehouse/
+models/
+__pycache__/
+tests/
+docs/
+*.md

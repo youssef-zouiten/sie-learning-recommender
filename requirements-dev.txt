@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8
+httpx>=0.27
+# Facultatif : parcours navigateur (tests/e2e/browser_check.py) avec un Chrome installé
+playwright>=1.40

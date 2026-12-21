@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIE Learn · Administration</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/chart.umd.min.js" defer></script>
+  <script src="/static/admin.js" defer></script>
+</head>
+<body>
+  <div id="login" class="auth hidden">
+    <div class="brand"><div class="logo">S</div><div>SIE Learn<small>Administration</small></div></div>
+    <div class="panel">
+      <h2>Accès administrateur</h2>
+      <p class="small muted">Le jeton est la valeur de la variable d'environnement ADMIN_TOKEN (Render → Environment).
+        Il reste dans cet onglet uniquement (sessionStorage) et n'apparaît jamais dans l'adresse.</p>
+      <form id="loginForm"><label class="field">Jeton administrateur<input type="password" id="token" required autocomplete="off"></label>
+        <div id="loginErr"></div><button class="primary" style="width:100%">Entrer</button></form>
+    </div>
+  </div>
+
+  <div id="dash" class="hidden" style="max-width:1320px;margin:0 auto;padding:18px 22px 60px">
+    <div class="topbar">
+      <div class="brand" style="margin:0"><div class="logo">S</div><div>SIE Learn · Administration<small>Cascade sémantique → SASRec → MMR</small></div></div>
+      <div class="row">
+        <label class="small">Données <select id="source">
+          <option value="real">Étudiants réels TN/TA</option><option value="simulation">Simulation synthétique</option>
+          <option value="legacy">Anciens comptes (non vérifiés)</option><option value="test">Comptes de test</option></select></label>
+        <label class="small">Top-K <select id="kfilter"><option value="">Tous</option><option>3</option><option>5</option><option>10</option><option>20</option></select></label>
+        <label class="small row"><input type="checkbox" id="auto" checked> auto 15 s</label>
+        <button id="refresh">Actualiser</button>
+        <button class="ghost" id="themeBtn" aria-label="Basculer le mode clair ou sombre">Clair / sombre</button>
+        <button id="logout">Quitter</button>
+      </div>
+    </div>
+    <div class="notice" id="sourceNote"></div>
+    <div class="tabs" id="tabs">
+      <button data-tab="overview" class="active">Vue générale</button>
+      <button data-tab="status">Statut du modèle</button>
+      <button data-tab="collection">Collecte réelle</button>
+      <button data-tab="offline">Évaluation Offline</button>
+      <button data-tab="online">Évaluation Online</button>
+      <button data-tab="simulation">Simulation</button>
+      <button data-tab="cohorts">Comparaison TN/TA</button>
+      <button data-tab="ab">A/B Testing</button>
+      <button data-tab="diversity">Diversité et MMR</button>
+      <button data-tab="fairness">Équité</button>
+      <button data-tab="monitoring">Monitoring et Drift</button>
+      <button data-tab="etl">Pipeline ETL</button>
+      <button data-tab="models">Gestion des modèles</button>
+      <button data-tab="catalog">Catalogue</button>
+      <button data-tab="exports">Exports CSV</button>
+    </div>
+    <div id="content"></div>
+    <p class="small muted" id="updated"></p>
+  </div>
+</body>
+</html>

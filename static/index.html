@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIE Learn — Intelligent Learning &amp; Recommendation Platform</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <!-- Visiteur non connecté : accueil, connexion, inscription -->
+  <div id="public" class="hidden"></div>
+
+  <!-- Étudiant connecté : menu latéral + contenu -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="logo">S</div><div>SIE Learn<small>Intelligent Learning &amp; Recommendation</small></div></div>
+      <nav class="nav" id="nav">
+        <a href="#/dashboard" data-page="dashboard">Tableau de bord</a>
+        <a href="#/recos" data-page="recos">Recommandations</a>
+        <a href="#/catalog" data-page="catalog">Catalogue</a>
+        <a href="#/path" data-page="path">Parcours</a>
+        <a href="#/progress" data-page="progress">Progression et quiz</a>
+        <a href="#/history" data-page="history">Historique</a>
+        <a href="#/favorites" data-page="favorites">Favoris</a>
+        <div class="sep"></div>
+        <a href="#/profile" data-page="profile">Profil et préférences</a>
+        <a href="#/privacy" data-page="privacy">Confidentialité et données</a>
+      </nav>
+    </aside>
+    <main class="main" id="main">
+      <div class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
+        <div id="hello" class="muted"></div>
+        <div class="row">
+          <button id="themeBtn" class="ghost" title="Mode clair / sombre" aria-label="Basculer le mode clair ou sombre">Clair / sombre</button>
+          <button id="logoutBtn">Se déconnecter</button>
+        </div>
+      </div>
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <dialog id="quizDlg">
+    <h3 id="quizTitle"></h3>
+    <form id="quizForm"></form>
+    <div id="quizResult"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="quizSubmit">Valider mes réponses</button>
+      <span class="spacer"></span>
+      <button id="quizClose">Fermer</button>
+    </div>
+  </dialog>
+</body>
+</html>

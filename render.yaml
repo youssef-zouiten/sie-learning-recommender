@@ -1,0 +1,25 @@
+# Blueprint Render (référence). Le service existant « sie-learning-recommender » est déjà créé :
+# la mise à jour se fait par un simple push sur la branche suivie (voir GUIDE_DEPLOIEMENT_RENDER.md).
+# La base PostgreSQL est sur Neon. Aucun secret ici : valeurs saisies dans Render > Environment.
+services:
+  - type: web
+    name: sie-learning-recommender
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL          # chaîne Neon avec ?sslmode=require (secret)
+        sync: false
+      - key: ADMIN_TOKEN           # long et aléatoire (secret), jamais dans le code
+        sync: false
+      - key: ETL_EVERY_S
+        value: "1800"
+      - key: ETL_ENABLED
+        value: "1"
+      - key: INPROCESS_RETRAIN     # V3.1 : 0 = entraînement hors du service web (pic mesuré > 512 Mo)
+        value: "0"
+      - key: WAREHOUSE_LOCAL_COPY  # 0 : instantanés seulement en base (effacement garanti)
+        value: "0"
+      - key: SASREC_EPOCHS
+        value: "60"

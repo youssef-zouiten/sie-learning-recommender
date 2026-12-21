@@ -1,0 +1,3 @@
+,HR,nDCG,MRR,Precision
+Règle même bundle + popularité,0.0959,0.080946,0.075839,0.00959
+SASRec Standard (CE),0.117,0.091575,0.083399,0.0117
