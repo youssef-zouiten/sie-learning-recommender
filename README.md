@@ -1,18 +1,19 @@
-# SIE-Learn — système de recommandation pédagogique (V3.1)
+# SIE-Learn — système de recommandation pédagogique (V3.2)
 
 Plateforme de recommandation de ressources pédagogiques pour le Master SIE (ENS Meknès), mini-projet
 RecSys, Piste 1 (EdNet-KT1 V2). Cascade sémantique → SASRec (seulement après validation sur données
 réelles) → MMR, avec explications, parcours progressifs, mini-quiz, A/B testing, équité et MLOps.
 
-## État vérifié (21/12/2026)
+## État vérifié (22/12/2026, V3.2)
 Les statuts ci-dessous viennent de tests exécutés, pas d'un bilan déclaratif. Détail et preuves :
 `docs/MATRICE_CONFORMITE.md` et `docs/RAPPORT_TESTS.md`.
 
 | Élément | État |
 |---|---|
-| Tests automatiques | 110 réussis sur SQLite (1 ignoré : migration PostgreSQL sans base) ; 111 réussis sur PostgreSQL 16 |
-| Test navigateur (Playwright, desktop + mobile, 15 onglets admin) | 29/29, sur 5 passages consécutifs |
-| Catalogue | 160 ressources, 0 Wikipédia (en 122, fr 24, ar 14) ; 150 URL confirmées par recherche web ; contrôle HTTP à lancer avec `scripts/validate_catalog.py --online` |
+| Tests automatiques | 122 réussis sur SQLite (1 ignoré : migration PostgreSQL sans base) ; 120 réussis sur PostgreSQL 16 avant la relecture des quiz (non relancé depuis) |
+| Test navigateur (Playwright, desktop + mobile, 15 onglets admin) | 31/31, sur 3 passages consécutifs |
+| Catalogue | 160 ressources, 0 Wikipédia (en 122, fr 24, ar 14) ; 156 URL confirmées par recherche web ; 7 questions de quiz par ressource (1 120), choix mélangés ; contrôle HTTP à lancer avec `scripts/validate_catalog.py --online` |
+| Langue préférée | au moins 4 ressources sur 10 dans la langue choisie quand le catalogue en contient sur les thèmes choisis (mêmes règles dans les deux groupes A/B) |
 | Latence | P95 HTTP ≈ 11 ms en local (SQLite) le 18/12 ; **non mesurée sur Render** |
 | Mémoire (mesure locale, PyTorch CPU) | servir SASRec ≈ 417 Mio ; réentraîner dans le service ≈ 527 Mio → entraînement hors du service web sur Render (`scripts/retrain_offline.py`) |
 | Image Docker | construite et testée sous `--memory=512m` (variante de vérification) ; **pas encore déployée** |

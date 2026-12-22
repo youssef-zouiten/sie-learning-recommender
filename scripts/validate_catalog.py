@@ -41,6 +41,7 @@ EXCLUDED_DOMAINS = ("wikipedia.org",)
 ARABIC = re.compile(r"[\u0600-\u06FF]")
 DOI = re.compile(r"^10\.\d{4,9}/\S+$")
 USER_AGENT = "SIE-Learn-catalog-validator/3.0 (projet universitaire ; contrôle de liens)"
+QUIZ_MIN = 2          # minimum accepté (fiches ajoutées dans l'admin) ; le catalogue V3.2 en a 7 par ressource
 TIMEOUT_S = 15
 MIN_INTERVAL_PER_HOST_S = 1.0
 
@@ -52,8 +53,8 @@ def check_quiz(raw) -> list[str]:
     except json.JSONDecodeError:
         return ["quiz : JSON invalide"]
     problems = []
-    if len(quiz) < 2:
-        problems.append("quiz : moins de 2 questions")
+    if len(quiz) < QUIZ_MIN:
+        problems.append(f"quiz : moins de {QUIZ_MIN} questions")
     for n, item in enumerate(quiz, 1):
         choices = item.get("choices") or []
         if not item.get("q"):

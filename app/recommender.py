@@ -20,6 +20,13 @@ des ressources de pertinence proche sans jamais écraser la pertinence) :
   C −0,1 · proximité d'une ressource rejetée (dernière note <= 2) −0,5 × similarité.
   Diversité : au plus 3 ressources d'un même établissement et 4 d'un même format dans un Top-10
   (contrainte appliquée après la MMR, par substitution dans le vivier de candidats).
+Ajout V3.2 (langue préférée, mêmes règles dans les deux bras) : 122 ressources sur 160 sont en anglais
+et l'index TF-IDF de caractères rapproche les textes d'une même langue, si bien que la MMR écartait les
+ressources françaises comme « redondantes » ; un étudiant FR (Deep Learning, RecSys, ML) recevait 10
+ressources anglaises. Désormais : (1) les 15 meilleures ressources de la langue préférée ET des thèmes
+choisis entrent dans le vivier de candidats ; (2) quota : au moins 4 sur 10 dans la langue préférée si le
+vivier en contient sur ces thèmes (substitution des dernières ressources d'une autre langue). Aucune
+ressource hors thèmes n'est ajoutée pour remplir le quota. Le contrôle ETL (sans langue) est inchangé.
 Cold-start item (problème 8) : une ressource absente des séquences d'ENTRAÎNEMENT du modèle a un
 score SASRec NaN (son embedding n'a jamais reçu de gradient) : elle est classée par le seul
 composant sémantique, et l'explication le dit.
@@ -45,6 +52,8 @@ REJECTED_PENALTY = 0.5
 MAX_SAME_INSTITUTION = 3
 MAX_SAME_FORMAT = 4
 CANDIDATES = 40
+LANG_CANDIDATES = 15      # ressources de la langue préférée ajoutées au vivier de candidats (bras B)
+LANG_MIN_SHARE = 0.4      # au moins 4 ressources sur 10 dans la langue préférée, si le vivier en contient
 DOC_FIELDS = ("title", "description", "keywords", "theme", "subtheme", "skills", "learning_objectives",
               "prerequisites")
 
@@ -74,6 +83,42 @@ def mmr(candidates: list[int], scores: np.ndarray, sim: np.ndarray, k: int, lam:
         available[j] = False
         max_sim = np.maximum(max_sim, S[j])
     return [candidates[j] for j in chosen]
+
+
+def language_quota(top: list[int], pool: list[int], index: "SemanticIndex", lang: str | None, themes, k: int) -> list[int]:
+    """V3.2 — quota de langue, identique dans les deux bras de l'A/B test.
+    Si le Top-k contient moins de ceil(LANG_MIN_SHARE · k) ressources dans la langue préférée, les
+    meilleures ressources de cette langue présentes dans le vivier classé (et dans les thèmes choisis)
+    remplacent les dernières ressources d'une autre langue. Rien n'est ajouté hors thèmes : s'il n'existe
+    pas de ressource de la langue sur ces thèmes, la liste reste inchangée (pas de remplissage)."""
+    if not lang or not top:
+        return top
+    need = int(np.ceil(LANG_MIN_SHARE * k)) - sum(index.lang[j] == lang for j in top)
+    if need <= 0:
+        return top
+    shown = set(top)
+    extra = [j for j in pool if j not in shown and index.lang_match(np.array([j]), lang, themes)[0]][:need]
+    out = list(top)
+    for j in extra:
+        for pos in range(len(out) - 1, -1, -1):
+            if index.lang[out[pos]] != lang:
+                out[pos] = j
+                break
+    # ordre : celui du vivier (pertinence), pour que les ressources promues ne restent pas toutes en bas
+    rank = {j: n for n, j in enumerate(pool)}
+    promoted = set(extra)
+    kept = [j for j in out if j not in promoted]
+    merged, pi = [], iter(sorted(promoted, key=lambda j: rank.get(j, 0)))
+    nxt = next(pi, None)
+    for j in kept:
+        while nxt is not None and rank.get(nxt, 0) <= rank.get(j, len(pool)):
+            merged.append(nxt)
+            nxt = next(pi, None)
+        merged.append(j)
+    while nxt is not None:
+        merged.append(nxt)
+        nxt = next(pi, None)
+    return merged[:k]
 
 
 class SemanticIndex:
@@ -118,6 +163,13 @@ class SemanticIndex:
             return None
         p = (np.array(weights)[:, None] * np.stack(vecs)).sum(0)
         return p / (np.linalg.norm(p) + 1e-9)
+
+    def lang_match(self, rows: np.ndarray, lang: str, themes=()) -> np.ndarray:
+        """Ressources (indices `rows`) dans la langue `lang` et, si des thèmes sont choisis, dans ces thèmes."""
+        ok = self.lang[rows] == lang
+        if themes:
+            ok &= np.isin(self.theme[rows], list(themes))
+        return ok
 
     def preference_bonus(self, level: str | None, lang: str | None, formats=(), weekly_minutes=None,
                          rejected=()) -> np.ndarray:
@@ -198,10 +250,14 @@ class SeqModel:
 
 
 def cascade_scores(index: SemanticIndex, valid: np.ndarray, sem: np.ndarray | None, seq: np.ndarray | None,
-                   beta: float, pop: np.ndarray, bonus: np.ndarray):
+                   beta: float, pop: np.ndarray, bonus: np.ndarray, lang: str | None = None, themes=()):
     """Étages 1 et 2. Renvoie (candidats, score final, détails par candidat)."""
     sem_v = sem if sem is not None else np.zeros(len(index.ids))
     c1 = valid[np.argsort(-sem_v[valid], kind="stable")[:CANDIDATES]]
+    if lang:                                       # V3.2 : les meilleures ressources de la langue préférée
+        own = valid[index.lang_match(valid, lang, themes)]   # (et des thèmes choisis) entrent toujours dans
+        if len(own):                               # le vivier : sinon le bonus de langue ne peut pas jouer
+            c1 = np.unique(np.concatenate([c1, own[np.argsort(-sem_v[own], kind="stable")[:LANG_CANDIDATES]]]))
     if seq is not None:
         sv = np.where(np.isnan(seq[valid]), -np.inf, seq[valid])
         c2 = valid[np.argsort(-sv, kind="stable")[:CANDIDATES]]
@@ -273,13 +329,14 @@ class Engine:
 
         model = self.models.get(source)
         seq = model.scores(history, index) if model else None
-        cand, final, det = cascade_scores(index, valid, sem, seq, model.beta if model else 0.0, pop, bonus)
+        cand, final, det = cascade_scores(index, valid, sem, seq, model.beta if model else 0.0, pop, bonus, lang, themes)
         order = np.argsort(-final, kind="stable")
         pool_size = max(3 * k, 20)
         pool = [int(cand[o]) for o in order[:pool_size]]
         pool_scores = final[order[:pool_size]]
         top = mmr(pool, pool_scores, index.sim, len(pool), lam) if lam < 1 else pool
         top = diversify(top, index, k)
+        top = language_quota(top, [int(cand[o]) for o in order], index, lang, themes, k)
         relevance_top = set(pool[:k])
         pos_in_cand = {int(c): n for n, c in enumerate(cand)}
         out = []
@@ -311,7 +368,8 @@ class Engine:
         else:
             score = np.log1p(pop)
         score = zscore(score) + 1e-3 * pop + bonus
-        top = valid[np.argsort(-score[valid], kind="stable")[:k]]
+        ranked = [int(j) for j in valid[np.argsort(-score[valid], kind="stable")[:max(3 * k, 20)]]]
+        top = language_quota(ranked[:k], ranked, index, lang, themes, k)
         return [dict(item_id=index.ids[j], reasons=self._reasons(j, history, themes, level, lang, bool(h) or sem is not None),
                      scores=dict(final=round(float(score[j]), 3))) for j in top]
 

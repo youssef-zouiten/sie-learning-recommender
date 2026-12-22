@@ -126,7 +126,7 @@ add("s3-111", ML, "Intelligence artificielle", "AI For Everyone (DeepLearning.AI
     objectives="Identifier un projet IA réaliste et ses étapes.", skills="Culture générale IA, gestion de projet IA",
     activity="Décrire en arabe le projet SIE-Learn selon les étapes d'un projet IA vues dans le cours.",
     verified=WEB, quality="B",
-    quiz=[q("التعلم الخاضع للإشراف يتعلم من…", ["أمثلة مدخلات مع مخرجاتها الصحيحة", "بدون أي بيانات", "صور فقط"], 0),
+    quiz=[q("التعلم الخاضع للإشراف يتعلم من…", ["أمثلة مدخلات مع مخرجاتها الصحيحة", "قواعد يكتبها المبرمج يدويا", "صور فقط"], 0),
           q("أول خطوة في مشروع ذكاء اصطناعي هي غالبا…", ["تحديد المشكلة وجمع البيانات", "نشر النموذج", "شراء خوادم"], 0)])
 
 add("s3-112", ML, "Intelligence artificielle", "ITI — Artificial Intelligence Academy for Professionals (Mahara-Tech)",
@@ -463,7 +463,7 @@ add("s3-605", CV, "Pratique", "Transfer Learning for Computer Vision Tutorial (P
     objectives="Distinguer extraction de caractéristiques et fine-tuning.", skills="Transfer learning",
     activity="Geler toutes les couches sauf la dernière et comparer la précision.", quality="B",
     quiz=[q("Geler les couches d'un réseau pré-entraîné signifie…", ["ne pas mettre à jour leurs poids", "les supprimer", "les réinitialiser"], 0),
-          q("Le transfer learning est utile quand…", ["on dispose de peu de données pour la nouvelle tâche", "on a des milliards d'exemples étiquetés", "on n'a pas de GPU uniquement"], 0)])
+          q("Le transfer learning est utile quand…", ["on dispose de peu de données pour la nouvelle tâche", "on a des milliards d'exemples étiquetés", "on veut éviter toute évaluation"], 0)])
 
 add("s3-114", ML, "Intelligence artificielle", "Class'Code IAI : comprendre l'intelligence artificielle (MOOC Inria, présentation France Num)",
     "https://www.francenum.gouv.fr/formations/decouvrir-et-comprendre-lintelligence-artificielle-avec-le-mooc-classcode-iai",
