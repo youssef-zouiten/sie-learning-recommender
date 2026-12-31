@@ -13,6 +13,7 @@ import json
 import secrets
 import time
 from collections import Counter
+from contextlib import nullcontext
 
 from fastapi import HTTPException
 from sqlalchemy import delete, func, insert, select, update
@@ -56,16 +57,25 @@ CACHE = RecoCache()
 
 
 # ------------------------------------------------------------------ réglages
+SETTINGS_TTL_S = 30
+_SETTINGS: dict[str, tuple] = {}            # clé -> (heure de lecture, valeur en base ou None)
+
+
 def get_setting(key: str, default):
-    with engine.connect() as c:
-        v = c.execute(select(settings.c.value).where(settings.c.key == key)).scalar()
-    return type(default)(v) if v is not None else default
+    """V3.3 : valeur gardée 30 s en mémoire (elle ne change que dans l'admin, qui met la copie à jour)."""
+    entry = _SETTINGS.get(key)
+    if entry is None or time.time() - entry[0] > SETTINGS_TTL_S:
+        with engine.connect() as c:
+            entry = (time.time(), c.execute(select(settings.c.value).where(settings.c.key == key)).scalar())
+        _SETTINGS[key] = entry
+    return type(default)(entry[1]) if entry[1] is not None else default
 
 
 def set_setting(key: str, value):
     with engine.begin() as c:
         c.execute(delete(settings).where(settings.c.key == key))
         c.execute(insert(settings).values(key=key, value=str(value)))
+    _SETTINGS[key] = (time.time(), str(value))
 
 
 def serving_source(user: dict) -> str:
@@ -159,8 +169,9 @@ def set_preferences(user_id: str, themes: list[str], level: str, lang: str, coho
 
 
 # ------------------------------------------------------------------ historique
-def user_events(user_id: str) -> list[dict]:
-    with engine.connect() as c:
+def user_events(user_id: str, conn=None) -> list[dict]:
+    """`conn` : connexion déjà ouverte à réutiliser (évite d'en reprendre une dans le pool)."""
+    with nullcontext(conn) if conn is not None else engine.connect() as c:
         return [dict(r) for r in c.execute(select(events).where(events.c.user_id == user_id)
                                            .where(events.c.type != "exposure").order_by(events.c.ts)).mappings()]
 
@@ -175,7 +186,10 @@ def history_state(evs: list[dict]) -> tuple[list[str], set]:
 def recommend(user: dict, k: int, log: bool = True) -> dict:
     """Latence décomposée (problème 4) : inference_ms = moteur seul ; db_ms = lectures et écritures en
     base ; service_ms = tout le traitement métier. La durée HTTP complète (sérialisation comprise) est
-    mesurée en plus par le middleware de main.py."""
+    mesurée en plus par le middleware de main.py.
+
+    V3.3 : même calcul et même mesure, mais une seule connexion pour toute la demande (au lieu de cinq prises
+    dans le pool), et des fiches de ressources gardées en mémoire au lieu de relire tout le catalogue."""
     t0 = time.perf_counter()
     db_ms = inference_ms = 0.0
     if not user["consent_at"]:
@@ -185,50 +199,48 @@ def recommend(user: dict, k: int, log: bool = True) -> dict:
     arm = user["ab_group"]
     model_name = "baseline-pop-tfidf" if arm == "A" else f"cascade[{ENGINE.version(source)}]+MMR"
     signature = (lam, ENGINE.catalog_version, ENGINE.version(source), arm)
-    recs = CACHE.get(user["user_id"], k, signature)
+    uid = user["user_id"]
+    recs = CACHE.get(uid, k, signature)
     hit = recs is not None
-    if not hit:
-        t_db = time.perf_counter()
-        evs = user_events(user["user_id"])
-        db_ms += 1000 * (time.perf_counter() - t_db)
-        positive, consulted = history_state(evs)
-        t_inf = time.perf_counter()
-        recs = ENGINE.recommend(positive, consulted, k, lam=lam, arm=arm, themes=_split(user["themes"]),
-                                level=user["level"], lang=user["lang_pref"], source=source,
-                                formats=_split(user.get("resource_types")), weekly_minutes=user.get("weekly_minutes"),
-                                rejected=feedback_rules.rejected_items(evs))
-        inference_ms = 1000 * (time.perf_counter() - t_inf)
-        CACHE.put(user["user_id"], k, signature, recs)
-    reco_id = secrets.token_hex(8)
-    ids = [r["item_id"] for r in recs]
+    evs = []
     t_db = time.perf_counter()
-    favs = favorite_ids(user["user_id"])
-    meta = {r["item_id"]: r for r in catalog.active_items() if r["item_id"] in set(ids)}
-    db_ms += 1000 * (time.perf_counter() - t_db)
-    if log:
-        now = time.time()
-        t_db = time.perf_counter()
-        with engine.begin() as c:
+    with engine.connect() as c:
+        if not hit:
+            evs = user_events(uid, c)
+        favs = favorite_ids(uid, c)
+        db_ms += 1000 * (time.perf_counter() - t_db)
+        if not hit:
+            positive, consulted = history_state(evs)
+            t_inf = time.perf_counter()
+            recs = ENGINE.recommend(positive, consulted, k, lam=lam, arm=arm, themes=_split(user["themes"]),
+                                    level=user["level"], lang=user["lang_pref"], source=source,
+                                    formats=_split(user.get("resource_types")),
+                                    weekly_minutes=user.get("weekly_minutes"),
+                                    rejected=feedback_rules.rejected_items(evs))
+            inference_ms = 1000 * (time.perf_counter() - t_inf)
+            CACHE.put(uid, k, signature, recs)
+        reco_id = secrets.token_hex(8)
+        ids = [r["item_id"] for r in recs]
+        if log:
+            now = time.time()
+            t_db = time.perf_counter()
             c.execute(insert(reco_logs).values(
-                reco_id=reco_id, ts=now, user_id=user["user_id"], ab_group=arm, model=model_name,
+                reco_id=reco_id, ts=now, user_id=uid, ab_group=arm, model=model_name,
                 lam=lam if arm == "B" else 1.0, cached=int(hit), items=json.dumps(ids),
                 k=k, source=user["source"], inference_ms=inference_ms))
             if ids:
-                c.execute(insert(events), [dict(ts=now, user_id=user["user_id"], item_id=i, type="exposure",
+                c.execute(insert(events), [dict(ts=now, user_id=uid, item_id=i, type="exposure",
                                                 position=p, reco_id=reco_id, ab_group=arm, source=user["source"],
                                                 origin="reco") for p, i in enumerate(ids)])
-        db_ms += 1000 * (time.perf_counter() - t_db)
-    out = []
-    for p, r in enumerate(recs):
-        item = catalog.public_item(meta[r["item_id"]])
-        item.pop("quiz")
-        out.append(dict(item, position=p, why=" · ".join(r["reasons"]), reasons=r["reasons"],
-                        scores=r["scores"], favorite=r["item_id"] in favs))
-    latency = 1000 * (time.perf_counter() - t0)
-    if log:                              # latence de service enregistrée APRÈS toutes les écritures
-        with engine.begin() as c:
+            c.commit()
+            db_ms += 1000 * (time.perf_counter() - t_db)
+        out = [dict(catalog.card(r["item_id"]), position=p, why=" · ".join(r["reasons"]), reasons=r["reasons"],
+                    scores=r["scores"], favorite=r["item_id"] in favs) for p, r in enumerate(recs)]
+        latency = 1000 * (time.perf_counter() - t0)
+        if log:                          # latence de service enregistrée APRÈS toutes les écritures
             c.execute(update(reco_logs).where(reco_logs.c.reco_id == reco_id)
                       .values(latency_ms=latency, db_ms=db_ms))
+            c.commit()
     return dict(reco_id=reco_id, model=model_name, k=k, lam=lam, cached=hit, latency_ms=round(latency, 2),
                 timing=dict(service_ms=round(latency, 2), inference_ms=round(inference_ms, 2),
                             db_ms=round(db_ms, 2), cached=hit), items=out)
@@ -304,8 +316,8 @@ def submit_quiz(user: dict, item_id: str, answers: list[int], reco_id: str | Non
 
 
 # ------------------------------------------------------------------ favoris
-def favorite_ids(user_id: str) -> set:
-    with engine.connect() as c:
+def favorite_ids(user_id: str, conn=None) -> set:
+    with nullcontext(conn) if conn is not None else engine.connect() as c:
         return {r[0] for r in c.execute(select(favorites.c.item_id).where(favorites.c.user_id == user_id))}
 
 

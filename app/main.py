@@ -37,6 +37,7 @@ CATALOG_SYNC: dict = {}                    # rapport de la dernière synchronisa
 def reload_engine():
     """(Re)construit l'index du catalogue et recharge les modèles publiés depuis le registre."""
     rows = catalog.active_items()
+    catalog.set_cards(rows)
     ENGINE.load_catalog(rows, catalog.catalog_version(rows), services.popularity_by_source(), config.EMBEDDINGS_FILE)
     for source in config.TRAINABLE_SOURCES:
         model, message = registry.load_for_serving(source, ENGINE.index.ids)
@@ -44,6 +45,22 @@ def reload_engine():
         MODEL_STATUS[source] = message
         log.info("Modèle %s : %s", source, message)
     services.CACHE.clear()
+
+
+def warm_up():
+    """V3.3 : exécute une fois, en lecture seule, le chemin d'une recommandation. Sinon le premier étudiant après
+    chaque réveil du service paie la préparation des requêtes SQL et du moteur. Aucune trace n'est écrite."""
+    try:
+        services.get_setting("mmr_lambda", config.DEFAULT_LAMBDA)
+        with engine.connect() as c:
+            security.find_session("prechauffage", c)
+            services.user_events("prechauffage", c)
+            services.favorite_ids("prechauffage", c)
+        for arm in ("A", "B"):
+            ENGINE.recommend(ENGINE.index.ids[:2], set(), 10, arm=arm, themes=ENGINE.index.theme[:3].tolist(),
+                             level="débutant", lang="fr")
+    except Exception:                      # jamais bloquant pour le démarrage
+        log.exception("Préchauffage ignoré")
 
 
 def startup():
@@ -56,6 +73,7 @@ def startup():
     CATALOG_SYNC.update(catalog.sync_from_csv())
     log.info("Catalogue : %s", CATALOG_SYNC)
     reload_engine()
+    warm_up()
     if not config.ADMIN_TOKEN:
         log.warning("ADMIN_TOKEN absent : l'espace administrateur est désactivé")
     if config.ETL_ENABLED and not config.INPROCESS_RETRAIN:
@@ -349,7 +367,7 @@ def recommend(request: Request, user_id: str, k: int = Query(10, ge=1, le=30), u
     same_user(user, user_id)
     out = services.recommend(user, k)
     request.state.cached = out["cached"]          # lu par le middleware de latence
-    return out
+    return JSONResponse(out)                      # V3.3 : que des types JSON simples, pas de conversion à refaire
 
 
 @app.post("/feedback")
@@ -362,7 +380,7 @@ def feedback(f: Feedback, user=Depends(consenting_user)):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "model": ENGINE.version("real"),
+    return {"status": "ok", "version": "3.3", "model": ENGINE.version("real"),
             "models": {s: ENGINE.version(s) for s in config.TRAINABLE_SOURCES},
             "diagnostic": MODEL_STATUS, "catalog_version": ENGINE.catalog_version,
             "items": len(ENGINE.index.ids), "database": URL.split(":")[0].split("+")[0],

@@ -484,7 +484,7 @@ function start() {
   $("#dash").classList.remove("hidden");
   load();
   clearInterval(timer);
-  timer = setInterval(() => { if ($("#auto").checked && ["overview", "online", "monitoring", "ab", "cohorts", "fairness"].includes(TAB)) load(); }, 15000);
+  timer = setInterval(() => { if (!document.hidden && $("#auto").checked && ["overview", "online", "monitoring", "ab", "cohorts", "fairness"].includes(TAB)) load(); }, 15000);
 }
 document.addEventListener("DOMContentLoaded", () => {
   document.documentElement.dataset.theme = localStorage.getItem("sie_theme") || "light";

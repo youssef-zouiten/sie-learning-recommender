@@ -53,7 +53,8 @@ def load(source: str, k: int | None = None):
         ev = ev[ev.reco_id.isna() | ev.reco_id.isin(logs.reco_id)]
     us = _read(select(users.c.user_id, users.c.cohort, users.c.ab_group, users.c.consent_at, users.c.created_at)
                .where(users.c.source == source, users.c.consent_at.is_not(None)))
-    it = _read(select(items).where(items.c.active == 1))
+    # V3.3 : seules les colonnes utilisées (relire les quiz des 160 ressources ralentissait tout le serveur)
+    it = _read(select(items.c.item_id, items.c.theme, items.c.lang).where(items.c.active == 1))
     ev = ev.merge(us[["user_id", "cohort"]], on="user_id", how="left")
     ev = ev.merge(it[["item_id", "theme"]], on="item_id", how="left")
     logs = logs.merge(us[["user_id", "cohort"]], on="user_id", how="left")

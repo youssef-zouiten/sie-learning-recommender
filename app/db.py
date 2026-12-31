@@ -43,8 +43,14 @@ if URL.startswith("sqlite"):
 else:
     # Neon : connexions fermées après inactivité (scale-to-zero) -> pre_ping + recyclage ; petit pool
     # (une seule instance Render gratuite). SSL : garder « sslmode=require » dans DATABASE_URL.
+    # V3.3 (latence) : LIFO = on reprend toujours la connexion la plus récemment utilisée. En FIFO, les requêtes
+    # tournaient sur toutes les connexions du pool et tombaient sur des connexions expirées à rouvrir (TLS +
+    # authentification). pre_ping détecte déjà les connexions coupées par Neon : le recyclage peut être plus long.
+    # keepalives / tcp_user_timeout : une connexion coupée sans prévenir est détectée en 10 s, pas en minutes.
     engine = create_engine(URL, pool_pre_ping=True, future=True, pool_size=int(os.environ.get("DB_POOL_SIZE", "5")),
-                           max_overflow=5, pool_recycle=300)
+                           max_overflow=5, pool_recycle=1800, pool_use_lifo=True,
+                           connect_args=dict(keepalives=1, keepalives_idle=30, keepalives_interval=10,
+                                             keepalives_count=3, tcp_user_timeout=10000))
 if URL.startswith("sqlite"):
     @event.listens_for(engine, "connect")
     def _sqlite_pragmas(dbapi_conn, _):
