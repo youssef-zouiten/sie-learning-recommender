@@ -206,6 +206,29 @@ def quiz_of(item: dict) -> list[dict]:
     return json.loads(item["quiz"]) if item.get("quiz") else []
 
 
+# ------------------------------------------------------------------ fiches gardées en mémoire (V3.3)
+_CARDS: dict[str, dict] = {}
+
+
+def set_cards(rows: list[dict]):
+    """Prépare une fois les fiches affichées dans les recommandations (sans quiz). Appelée par
+    reload_engine(), donc à chaque changement de catalogue : mêmes lignes que l'index du moteur."""
+    global _CARDS
+    _CARDS = {r["item_id"]: _card(r) for r in rows}
+
+
+def _card(row: dict) -> dict:
+    d = public_item(row)
+    d.pop("quiz")
+    return d
+
+
+def card(item_id: str) -> dict:
+    """Fiche d'une ressource recommandée ; relue en base si le catalogue vient tout juste de changer."""
+    d = _CARDS.get(item_id)
+    return d if d is not None else _card(get_item(item_id, active_only=False))
+
+
 PUBLIC_FIELDS = ["item_id", "title", "description", "url", "type", "lang", "theme", "level", "duration_min",
                  "keywords"] + META_COLUMNS
 

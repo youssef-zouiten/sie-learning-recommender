@@ -146,6 +146,9 @@ class SemanticIndex:
             dim = max(2, min(dim, X.shape[0] - 1, X.shape[1] - 1))
             self.E = normalize(TruncatedSVD(dim, random_state=42).fit_transform(X)).astype(np.float32)
         self.sim = self.E @ self.E.T
+        # V3.3 : vecteur de chaque thème calculé une fois (il ne dépend que du catalogue)
+        self.theme_vec = {t: normalize(self.E[self.theme == t].mean(0, keepdims=True))[0]
+                          for t in set(self.theme.tolist())}
 
     def profile(self, history: list[str], themes=()) -> np.ndarray | None:
         """Moyenne pondérée des embeddings : récence (0,9^âge) pour l'historique, 0,5 par thème choisi."""
@@ -155,9 +158,8 @@ class SemanticIndex:
             vecs.append(self.E[self.pos[item_id]])
             weights.append(0.9 ** age)
         for t in themes:
-            mask = self.theme == t
-            if mask.any():
-                vecs.append(normalize(self.E[mask].mean(0, keepdims=True))[0])
+            if t in self.theme_vec:
+                vecs.append(self.theme_vec[t])
                 weights.append(0.5)
         if not vecs:
             return None

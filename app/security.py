@@ -68,17 +68,23 @@ def _bearer(authorization: str | None) -> str:
     return authorization[7:].strip()
 
 
+def find_session(token: str, conn):
+    """V3.3 : session et compte lus en une seule requête (un aller-retour vers la base au lieu de deux)."""
+    return conn.execute(select(sessions.c.expires_at.label("_expires_at"), users)
+                        .select_from(sessions.outerjoin(users, users.c.user_id == sessions.c.user_id))
+                        .where(sessions.c.token_hash == _sha(token))).mappings().first()
+
+
 def current_user(authorization: str | None = Header(None)) -> dict:
     """Dépendance FastAPI : renvoie l'étudiant connecté, ou 401."""
     token = _bearer(authorization)
     with engine.connect() as c:
-        row = c.execute(select(sessions).where(sessions.c.token_hash == _sha(token))).mappings().first()
-        if not row or row["expires_at"] < time.time():
-            raise HTTPException(401, "Session expirée, reconnectez-vous")
-        user = c.execute(select(users).where(users.c.user_id == row["user_id"])).mappings().first()
-    if not user:
+        row = find_session(token, c)
+    if not row or row["_expires_at"] < time.time():
+        raise HTTPException(401, "Session expirée, reconnectez-vous")
+    if row["user_id"] is None:
         raise HTTPException(401, "Compte introuvable")
-    return dict(user)
+    return {k: v for k, v in row.items() if k != "_expires_at"}
 
 
 def consenting_user(authorization: str | None = Header(None)) -> dict:
