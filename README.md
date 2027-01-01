@@ -40,6 +40,9 @@ pertinence pédagogique ni l'amélioration réelle de l'apprentissage (voir `doc
 - **Administrateur** : `/admin` (jeton `ADMIN_TOKEN`) — statut du modèle, collecte réelle, offline, online,
   A/B, TN/TA, MMR, équité, monitoring, ETL, modèles, catalogue, exports CSV.
 
+## Notebooks
+Les expériences hors ligne sur EdNet (données, modèles, hybride, audit) sont dans [`notebooks/`](notebooks/README.md).
+
 ## Démarrage local
 ```bash
 pip install torch --index-url https://download.pytorch.org/whl/cpu
