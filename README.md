@@ -1,4 +1,4 @@
-# SIE-Learn — système de recommandation pédagogique (V3.2)
+# Bawsala — système de recommandation pédagogique (V3.2)
 
 Plateforme de recommandation de ressources pédagogiques pour le Master SIE (ENS Meknès), mini-projet
 RecSys, Piste 1 (EdNet-KT1 V2). Cascade sémantique → SASRec (seulement après validation sur données

@@ -385,6 +385,30 @@ def catalog_view(user_id: str | None, q: str = "", theme: str = "", level: str =
     return out
 
 
+PREVIEW_FIELDS = ("item_id", "title", "url", "institution", "level", "lang", "format", "type", "duration_min")
+
+
+def public_preview(theme: str, level: str = "", lang: str = "", k: int = 3) -> dict:
+    """Aperçu de l'accueil public : les ressources du thème les plus proches du niveau et de la langue
+    choisis. La langue compte plus qu'un niveau d'écart, moins que deux. Aucun modèle, aucune trace."""
+    rows = catalog.active_items()
+    found = [it for it in rows if it["theme"] == theme]
+    want = config.LEVELS.index(level) if level in config.LEVELS else None
+
+    def distance(it):
+        gap = abs(config.LEVELS.index(it["level"]) - want) if want is not None and it["level"] in config.LEVELS else 0
+        return gap - (1.5 if it["lang"] == lang else 0), it["item_id"]
+
+    best = [catalog.public_item(it) for it in sorted(found, key=distance)[:k]]
+    return dict(items=[{f: d[f] for f in PREVIEW_FIELDS} for d in best], count=len(found), total=len(rows))
+
+
+def public_paths() -> list[dict]:
+    """Accueil public : titres des parcours et de leurs étapes, sans progression."""
+    return [dict(path_id=p["path_id"], title=p["title"], theme=p.get("theme"), description=p.get("description"),
+                 steps=[s["title"] for s in p["steps"]]) for p in learning_paths()]
+
+
 def item_detail(user: dict, item_id: str) -> dict:
     """Fiche pédagogique : métadonnées, état de l'étudiant, parcours où la ressource apparaît et
     étape suivante. Une ressource retirée reste consultable depuis l'historique, signalée comme telle."""
@@ -505,7 +529,7 @@ def history(user_id: str) -> list[dict]:
     out = []
     for e in reversed(user_events(user_id)):
         it = titles.get(e["item_id"], {})
-        out.append(dict(ts=e["ts"], item_id=e["item_id"], title=it.get("title", e["item_id"]), type=e["type"],
+        out.append(dict(ts=e["ts"], item_id=e["item_id"], title=it.get("title", e["item_id"]), theme=it.get("theme"), type=e["type"],
                         value=e["value"], origin=e["origin"], retired=not it.get("active", 1)))
     return out
 

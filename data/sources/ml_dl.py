@@ -124,7 +124,7 @@ add("s3-111", ML, "Intelligence artificielle", "AI For Everyone (DeepLearning.AI
     desc="Version arabe du cours non technique d'Andrew Ng : ce que l'IA peut faire, projets IA, impact sur les organisations. Accès en auditeur libre possible selon Coursera.",
     kw="الذكاء الاصطناعي للجميع مشاريع", prereq="Aucun",
     objectives="Identifier un projet IA réaliste et ses étapes.", skills="Culture générale IA, gestion de projet IA",
-    activity="Décrire en arabe le projet SIE-Learn selon les étapes d'un projet IA vues dans le cours.",
+    activity="Décrire en arabe le projet Bawsala selon les étapes d'un projet IA vues dans le cours.",
     verified=WEB, quality="B",
     quiz=[q("التعلم الخاضع للإشراف يتعلم من…", ["أمثلة مدخلات مع مخرجاتها الصحيحة", "قواعد يكتبها المبرمج يدويا", "صور فقط"], 0),
           q("أول خطوة في مشروع ذكاء اصطناعي هي غالبا…", ["تحديد المشكلة وجمع البيانات", "نشر النموذج", "شراء خوادم"], 0)])
@@ -352,7 +352,7 @@ add("s3-404", LLM, "IA générative en éducation", "Guidance for generative AI 
     desc="Recommandations de l'UNESCO pour un usage de l'IA générative centré sur l'humain : réglementation, âge minimum, validation, capacités des enseignants.",
     kw="generative AI education policy UNESCO", prereq="Aucun",
     objectives="Identifier les mesures recommandées avant d'utiliser l'IA générative en classe.", skills="Politique éducative et IA",
-    activity="Lister trois recommandations applicables à une plateforme comme SIE-Learn.", ref="UNESCO, 2023", quality="A",
+    activity="Lister trois recommandations applicables à une plateforme comme Bawsala.", ref="UNESCO, 2023", quality="A",
     quiz=[q("L'approche défendue par l'UNESCO est…", ["centrée sur l'humain", "centrée sur la seule performance", "sans réglementation"], 0),
           q("Avant d'adopter un outil d'IA générative, il faut notamment…", ["valider ses risques et sa conformité", "l'imposer sans formation", "supprimer les enseignants"], 0)])
 

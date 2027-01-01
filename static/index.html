@@ -3,55 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SIE Learn — Intelligent Learning &amp; Recommendation Platform</title>
-  <link rel="icon" href="data:,">
+  <title>Bawsala — Ressources pour le Master SIE</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/chart.umd.min.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
+  <!-- Icônes de l'espace étudiant : <svg class="ico"><use href="#i-nom"/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="p-ml" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M35.1 27.9L38.8 28.5L38.8 33.5L35.1 34.1L34.0 36.7L36.2 39.7L32.7 43.2L29.7 41.0L27.1 42.1L26.5 45.8L21.5 45.8L20.9 42.1L18.3 41.0L15.3 43.2L11.8 39.7L14.0 36.7L12.9 34.1L9.2 33.5L9.2 28.5L12.9 27.9L14.0 25.3L11.8 22.3L15.3 18.8L18.3 21.0L20.9 19.9L21.5 16.2L26.5 16.2L27.1 19.9L29.7 21.0L32.7 18.8L36.2 22.3L34.0 25.3Z" class="k-sh"/></g><path d="M35.1 27.9L38.8 28.5L38.8 33.5L35.1 34.1L34.0 36.7L36.2 39.7L32.7 43.2L29.7 41.0L27.1 42.1L26.5 45.8L21.5 45.8L20.9 42.1L18.3 41.0L15.3 43.2L11.8 39.7L14.0 36.7L12.9 34.1L9.2 33.5L9.2 28.5L12.9 27.9L14.0 25.3L11.8 22.3L15.3 18.8L18.3 21.0L20.9 19.9L21.5 16.2L26.5 16.2L27.1 19.9L29.7 21.0L32.7 18.8L36.2 22.3L34.0 25.3Z" class="k-g"/><g transform="translate(.7 1.3)"><circle cx="24" cy="31" r="6.5" class="k-sh"/></g><circle cx="24" cy="31" r="6.5" class="k-c"/><g transform="translate(.7 1.3)"><path d="M24 32V14" class="k-shs"/></g><path d="M24 32V14" class="k-gs"/><g transform="translate(.7 1.3)"><path d="M24 19C12 20 9 12 10 5 20 5 25 10 24 19Z" class="k-sh"/></g><path d="M24 19C12 20 9 12 10 5 20 5 25 10 24 19Z" class="k-m"/><g transform="translate(.7 1.3)"><path d="M24 15C24 6 31 3 39 4 39 12 33 17 24 15Z" class="k-sh"/></g><path d="M24 15C24 6 31 3 39 4 39 12 33 17 24 15Z" class="k-y"/></symbol>
+    <symbol id="p-data" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M7 31v6c0 4 7.600 7 17 7s17-3 17-7v-6Z" class="k-sh"/></g><path d="M7 31v6c0 4 7.600 7 17 7s17-3 17-7v-6Z" class="k-d"/><g transform="translate(.7 1.3)"><path d="M7 21v7c0 4 7.600 7 17 7s17-3 17-7v-7Z" class="k-sh"/></g><path d="M7 21v7c0 4 7.600 7 17 7s17-3 17-7v-7Z" class="k-m"/><g transform="translate(.7 1.3)"><path d="M7 11v7c0 4 7.600 7 17 7s17-3 17-7v-7Z" class="k-sh"/></g><path d="M7 11v7c0 4 7.600 7 17 7s17-3 17-7v-7Z" class="k-g"/><g transform="translate(.7 1.3)"><ellipse cx="24" cy="11" rx="17" ry="7" class="k-sh"/></g><ellipse cx="24" cy="11" rx="17" ry="7" class="k-c"/><g transform="translate(.7 1.3)"><ellipse cx="24" cy="11" rx="8" ry="3" class="k-sh"/></g><ellipse cx="24" cy="11" rx="8" ry="3" class="k-y"/></symbol>
+    <symbol id="p-nlp" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M20 5h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4v7l-8-7H20a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z" class="k-sh"/></g><path d="M20 5h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4v7l-8-7H20a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z" class="k-y"/><g transform="translate(.7 1.3)"><path d="M8 14h22a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H17l-8 8v-8H8a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z" class="k-sh"/></g><path d="M8 14h22a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H17l-8 8v-8H8a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z" class="k-g"/><g transform="translate(.7 1.3)"><path d="M11 22h16M11 28h10" class="k-shs"/></g><path d="M11 22h16M11 28h10" class="k-cs"/></symbol>
+    <symbol id="p-reco" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><rect x="7" y="12" width="18" height="27" rx="2" transform="rotate(-16 16 26)" class="k-sh"/></g><rect x="7" y="12" width="18" height="27" rx="2" transform="rotate(-16 16 26)" class="k-g"/><g transform="translate(.7 1.3)"><rect x="23" y="12" width="18" height="27" rx="2" transform="rotate(16 32 26)" class="k-sh"/></g><rect x="23" y="12" width="18" height="27" rx="2" transform="rotate(16 32 26)" class="k-m"/><g transform="translate(.7 1.3)"><rect x="14" y="8" width="20" height="31" rx="2" class="k-sh"/></g><rect x="14" y="8" width="20" height="31" rx="2" class="k-y"/><g transform="translate(.7 1.3)"><path d="M24.0 14.0L26.1 19.1L31.6 19.5L27.4 23.1L28.7 28.5L24.0 25.6L19.3 28.5L20.6 23.1L16.4 19.5L21.9 19.1Z" class="k-sh"/></g><path d="M24.0 14.0L26.1 19.1L31.6 19.5L27.4 23.1L28.7 28.5L24.0 25.6L19.3 28.5L20.6 23.1L16.4 19.5L21.9 19.1Z" class="k-c"/></symbol>
+    <symbol id="p-steps" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><rect x="5" y="30" width="12" height="13" rx="1.5" class="k-sh"/></g><rect x="5" y="30" width="12" height="13" rx="1.5" class="k-m"/><g transform="translate(.7 1.3)"><rect x="18" y="22" width="12" height="21" rx="1.5" class="k-sh"/></g><rect x="18" y="22" width="12" height="21" rx="1.5" class="k-g"/><g transform="translate(.7 1.3)"><rect x="31" y="15" width="12" height="28" rx="1.5" class="k-sh"/></g><rect x="31" y="15" width="12" height="28" rx="1.5" class="k-d"/><g transform="translate(.7 1.3)"><path d="M37 16V4" class="k-shs"/></g><path d="M37 16V4" class="k-ds"/><g transform="translate(.7 1.3)"><path d="M37 4h9l-3 3.500 3 3.500h-9Z" class="k-sh"/></g><path d="M37 4h9l-3 3.500 3 3.500h-9Z" class="k-y"/></symbol>
+    <symbol id="p-shelf" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><rect x="6" y="8" width="10" height="33" rx="1.5" class="k-sh"/></g><rect x="6" y="8" width="10" height="33" rx="1.5" class="k-g"/><g transform="translate(.7 1.3)"><rect x="6" y="14" width="10" height="4" rx="0" class="k-sh"/></g><rect x="6" y="14" width="10" height="4" rx="0" class="k-c"/><g transform="translate(.7 1.3)"><rect x="17" y="13" width="9" height="28" rx="1.5" class="k-sh"/></g><rect x="17" y="13" width="9" height="28" rx="1.5" class="k-m"/><g transform="translate(.7 1.3)"><rect x="29" y="9" width="9" height="32" rx="1.5" transform="rotate(-13 33 25)" class="k-sh"/></g><rect x="29" y="9" width="9" height="32" rx="1.5" transform="rotate(-13 33 25)" class="k-y"/><g transform="translate(.7 1.3)"><rect x="3" y="40" width="42" height="4" rx="1.5" class="k-sh"/></g><rect x="3" y="40" width="42" height="4" rx="1.5" class="k-d"/></symbol>
+    <symbol id="p-link" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><rect x="4" y="17" width="23" height="14" rx="7" class="k-shs"/></g><rect x="4" y="17" width="23" height="14" rx="7" class="k-gs"/><g transform="translate(.7 1.3)"><rect x="21" y="17" width="23" height="14" rx="7" class="k-shs"/></g><rect x="21" y="17" width="23" height="14" rx="7" class="k-ys"/><g transform="translate(.7 1.3)"><path d="M20 17a7 7 0 0 1 7 7" class="k-shs"/></g><path d="M20 17a7 7 0 0 1 7 7" class="k-gs"/></symbol>
+    <symbol id="p-eye" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M2 24C9 12 16 8 24 8s15 4 22 16C39 36 32 40 24 40S9 36 2 24Z" class="k-sh"/></g><path d="M2 24C9 12 16 8 24 8s15 4 22 16C39 36 32 40 24 40S9 36 2 24Z" class="k-g"/><g transform="translate(.7 1.3)"><path d="M8 24c5-7 10-10 16-10s11 3 16 10c-5 7-10 10-16 10S13 31 8 24Z" class="k-sh"/></g><path d="M8 24c5-7 10-10 16-10s11 3 16 10c-5 7-10 10-16 10S13 31 8 24Z" class="k-c"/><g transform="translate(.7 1.3)"><circle cx="24" cy="24" r="8" class="k-sh"/></g><circle cx="24" cy="24" r="8" class="k-d"/><g transform="translate(.7 1.3)"><circle cx="24" cy="24" r="3.5" class="k-sh"/></g><circle cx="24" cy="24" r="3.5" class="k-y"/></symbol>
+    <symbol id="p-layers" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M24 24 44 34 24 45 4 34Z" class="k-sh"/></g><path d="M24 24 44 34 24 45 4 34Z" class="k-d"/><g transform="translate(.7 1.3)"><path d="M24 14 44 24 24 35 4 24Z" class="k-sh"/></g><path d="M24 14 44 24 24 35 4 24Z" class="k-m"/><g transform="translate(.7 1.3)"><path d="M24 4 44 14 24 25 4 14Z" class="k-sh"/></g><path d="M24 4 44 14 24 25 4 14Z" class="k-y"/></symbol>
+    <symbol id="p-lens" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M33 33 43 43" class="k-shs"/></g><path d="M33 33 43 43" class="k-ds"/><g transform="translate(.7 1.3)"><circle cx="20" cy="20" r="16" class="k-sh"/></g><circle cx="20" cy="20" r="16" class="k-g"/><g transform="translate(.7 1.3)"><circle cx="20" cy="20" r="11.5" class="k-sh"/></g><circle cx="20" cy="20" r="11.5" class="k-c"/><g transform="translate(.7 1.3)"><rect x="13" y="20" width="4" height="7" rx="1" class="k-sh"/></g><rect x="13" y="20" width="4" height="7" rx="1" class="k-m"/><g transform="translate(.7 1.3)"><rect x="18.5" y="16" width="4" height="11" rx="1" class="k-sh"/></g><rect x="18.5" y="16" width="4" height="11" rx="1" class="k-g"/><g transform="translate(.7 1.3)"><rect x="24" y="12.5" width="4" height="14.5" rx="1" class="k-sh"/></g><rect x="24" y="12.5" width="4" height="14.5" rx="1" class="k-y"/></symbol>
+    <symbol id="p-bulb" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M24 3a15 15 0 0 0-8 27.500V35h16v-4.500A15 15 0 0 0 24 3Z" class="k-sh"/></g><path d="M24 3a15 15 0 0 0-8 27.500V35h16v-4.500A15 15 0 0 0 24 3Z" class="k-y"/><g transform="translate(.7 1.3)"><path d="M24 9a9 9 0 0 0-9 9h4a5 5 0 0 1 5-5Z" class="k-sh"/></g><path d="M24 9a9 9 0 0 0-9 9h4a5 5 0 0 1 5-5Z" class="k-c"/><g transform="translate(.7 1.3)"><rect x="16" y="34" width="16" height="5" rx="1.5" class="k-sh"/></g><rect x="16" y="34" width="16" height="5" rx="1.5" class="k-g"/><g transform="translate(.7 1.3)"><rect x="18.5" y="40" width="11" height="5" rx="2" class="k-sh"/></g><rect x="18.5" y="40" width="11" height="5" rx="2" class="k-d"/></symbol>
+    <symbol id="p-cap" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M12 22v12c5 6 19 6 24 0V22Z" class="k-sh"/></g><path d="M12 22v12c5 6 19 6 24 0V22Z" class="k-d"/><g transform="translate(.7 1.3)"><path d="M24 7 46 18 24 29 2 18Z" class="k-sh"/></g><path d="M24 7 46 18 24 29 2 18Z" class="k-g"/><g transform="translate(.7 1.3)"><path d="M24 18 40 22v11" class="k-shs"/></g><path d="M24 18 40 22v11" class="k-ys"/><g transform="translate(.7 1.3)"><path d="M37.500 32h5l1.500 9h-8Z" class="k-sh"/></g><path d="M37.500 32h5l1.500 9h-8Z" class="k-y"/></symbol>
+    <symbol id="p-route" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M10 41C32 41 40 33 26 27S10 13 30 12" class="k-shs"/></g><path d="M10 41C32 41 40 33 26 27S10 13 30 12" class="k-ms"/><g transform="translate(.7 1.3)"><circle cx="10" cy="40" r="5" class="k-sh"/></g><circle cx="10" cy="40" r="5" class="k-g"/><g transform="translate(.7 1.3)"><circle cx="10" cy="40" r="2" class="k-sh"/></g><circle cx="10" cy="40" r="2" class="k-c"/><g transform="translate(.7 1.3)"><path d="M33 15V3" class="k-shs"/></g><path d="M33 15V3" class="k-gs"/><g transform="translate(.7 1.3)"><path d="M33 3h12l-4 4 4 4H33Z" class="k-sh"/></g><path d="M33 3h12l-4 4 4 4H33Z" class="k-y"/></symbol>
+    <symbol id="p-write" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><rect x="7" y="5" width="26" height="38" rx="2" class="k-sh"/></g><rect x="7" y="5" width="26" height="38" rx="2" class="k-g"/><g transform="translate(.7 1.3)"><rect x="10" y="8" width="26" height="37" rx="2" class="k-sh"/></g><rect x="10" y="8" width="26" height="37" rx="2" class="k-c"/><g transform="translate(.7 1.3)"><path d="M15 17h15M15 24h10" class="k-shs"/></g><path d="M15 17h15M15 24h10" class="k-ms"/><g transform="translate(.7 1.3)"><path d="M40 15 45 20 28 37 21 39 23 32Z" class="k-sh"/></g><path d="M40 15 45 20 28 37 21 39 23 32Z" class="k-y"/><g transform="translate(.7 1.3)"><path d="M22 35.500 24.500 38 21 39Z" class="k-sh"/></g><path d="M22 35.500 24.500 38 21 39Z" class="k-d"/></symbol>
+    <symbol id="p-cloud" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M36 18a12 12 0 0 0-23-3A10 10 0 0 0 13 35h23a8.500 8.500 0 0 0 0-17Z" class="k-sh"/></g><path d="M36 18a12 12 0 0 0-23-3A10 10 0 0 0 13 35h23a8.500 8.500 0 0 0 0-17Z" class="k-m"/><g transform="translate(.7 1.3)"><path d="M33 26a8 8 0 0 0-15-2 7 7 0 0 0 0 14h15a6 6 0 0 0 0-12Z" class="k-sh"/></g><path d="M33 26a8 8 0 0 0-15-2 7 7 0 0 0 0 14h15a6 6 0 0 0 0-12Z" class="k-g"/><g transform="translate(.7 1.3)"><path d="M25 18 34 28h-5.500v15h-7V28H16Z" class="k-sh"/></g><path d="M25 18 34 28h-5.500v15h-7V28H16Z" class="k-y"/></symbol>
+    <symbol id="p-target" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><circle cx="22" cy="26" r="19" class="k-sh"/></g><circle cx="22" cy="26" r="19" class="k-g"/><g transform="translate(.7 1.3)"><circle cx="22" cy="26" r="13.5" class="k-sh"/></g><circle cx="22" cy="26" r="13.5" class="k-c"/><g transform="translate(.7 1.3)"><circle cx="22" cy="26" r="8.5" class="k-sh"/></g><circle cx="22" cy="26" r="8.5" class="k-g"/><g transform="translate(.7 1.3)"><circle cx="22" cy="26" r="3.8" class="k-sh"/></g><circle cx="22" cy="26" r="3.8" class="k-y"/><g transform="translate(.7 1.3)"><path d="M22 26 38 10" class="k-shs"/></g><path d="M22 26 38 10" class="k-ds"/><g transform="translate(.7 1.3)"><path d="M36 12V6l6-5v5h5l-5 6Z" class="k-sh"/></g><path d="M36 12V6l6-5v5h5l-5 6Z" class="k-y"/></symbol>
+    <symbol id="p-screen" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><rect x="7" y="7" width="34" height="26" rx="2.5" class="k-sh"/></g><rect x="7" y="7" width="34" height="26" rx="2.5" class="k-g"/><g transform="translate(.7 1.3)"><rect x="11" y="11" width="26" height="18" rx="1" class="k-sh"/></g><rect x="11" y="11" width="26" height="18" rx="1" class="k-c"/><g transform="translate(.7 1.3)"><path d="M20 14 30 20 20 26Z" class="k-sh"/></g><path d="M20 14 30 20 20 26Z" class="k-y"/><g transform="translate(.7 1.3)"><path d="M3 35h42l-3 6H6Z" class="k-sh"/></g><path d="M3 35h42l-3 6H6Z" class="k-d"/></symbol>
+    <symbol id="p-folder" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M4 10h14l4 5h22v26H4Z" class="k-sh"/></g><path d="M4 10h14l4 5h22v26H4Z" class="k-d"/><g transform="translate(.7 1.3)"><rect x="10" y="6" width="24" height="26" rx="1.5" transform="rotate(-5 22 19)" class="k-sh"/></g><rect x="10" y="6" width="24" height="26" rx="1.5" transform="rotate(-5 22 19)" class="k-c"/><g transform="translate(.7 1.3)"><rect x="17" y="9" width="22" height="24" rx="1.5" transform="rotate(6 28 21)" class="k-sh"/></g><rect x="17" y="9" width="22" height="24" rx="1.5" transform="rotate(6 28 21)" class="k-y"/><g transform="translate(.7 1.3)"><path d="M2 22h44l-4 21H6Z" class="k-sh"/></g><path d="M2 22h44l-4 21H6Z" class="k-g"/><g transform="translate(.7 1.3)"><path d="M17 32h14" class="k-shs"/></g><path d="M17 32h14" class="k-ms"/></symbol>
+    <symbol id="p-bell" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M3 39C15 39 14 9 24 9S33 39 45 39Z" class="k-sh"/></g><path d="M3 39C15 39 14 9 24 9S33 39 45 39Z" class="k-m"/><g transform="translate(.7 1.3)"><path d="M13 39C18 34 18 15 24 15S30 34 35 39Z" class="k-sh"/></g><path d="M13 39C18 34 18 15 24 15S30 34 35 39Z" class="k-g"/><g transform="translate(.7 1.3)"><path d="M24 5V39" class="k-shs"/></g><path d="M24 5V39" class="k-ys"/><g transform="translate(.7 1.3)"><rect x="3" y="38" width="42" height="4" rx="1.5" class="k-sh"/></g><rect x="3" y="38" width="42" height="4" rx="1.5" class="k-d"/></symbol>
+    <symbol id="p-compass" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><circle cx="24" cy="25" r="19" class="k-sh"/></g><circle cx="24" cy="25" r="19" class="k-g"/><g transform="translate(.7 1.3)"><circle cx="24" cy="25" r="14" class="k-sh"/></g><circle cx="24" cy="25" r="14" class="k-c"/><g transform="translate(.7 1.3)"><path d="M33 14 28 28 20 22Z" class="k-sh"/></g><path d="M33 14 28 28 20 22Z" class="k-y"/><g transform="translate(.7 1.3)"><path d="M15 36 28 28 20 22Z" class="k-sh"/></g><path d="M15 36 28 28 20 22Z" class="k-d"/><g transform="translate(.7 1.3)"><rect x="20" y="2" width="8" height="6" rx="2" class="k-sh"/></g><rect x="20" y="2" width="8" height="6" rx="2" class="k-g"/></symbol>
+    <symbol id="p-shield" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M24 3 42 9v14c0 11-8 18-18 22C14 41 6 34 6 23V9Z" class="k-sh"/></g><path d="M24 3 42 9v14c0 11-8 18-18 22C14 41 6 34 6 23V9Z" class="k-g"/><g transform="translate(.7 1.3)"><path d="M24 9V38.500C31 35 36.500 30 36.500 22.500V13Z" class="k-sh"/></g><path d="M24 9V38.500C31 35 36.500 30 36.500 22.500V13Z" class="k-m"/><g transform="translate(.7 1.3)"><path d="M15 24l7 7 12-14" class="k-shs"/></g><path d="M15 24l7 7 12-14" class="k-ys"/></symbol>
+    <symbol id="p-mark" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><rect x="6" y="10" width="30" height="34" rx="2.5" transform="rotate(-6 21 27)" class="k-sh"/></g><rect x="6" y="10" width="30" height="34" rx="2.5" transform="rotate(-6 21 27)" class="k-g"/><g transform="translate(.7 1.3)"><rect x="9" y="7" width="31" height="36" rx="2" class="k-sh"/></g><rect x="9" y="7" width="31" height="36" rx="2" class="k-c"/><g transform="translate(.7 1.3)"><path d="M15 31h12M15 37h8" class="k-shs"/></g><path d="M15 31h12M15 37h8" class="k-ms"/><g transform="translate(.7 1.3)"><path d="M23 3h13v25l-6.500-6L23 28Z" class="k-sh"/></g><path d="M23 3h13v25l-6.500-6L23 28Z" class="k-y"/></symbol>
+    <symbol id="p-time" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><circle cx="27" cy="25" r="19" class="k-sh"/></g><circle cx="27" cy="25" r="19" class="k-m"/><g transform="translate(.7 1.3)"><circle cx="22" cy="25" r="19" class="k-sh"/></g><circle cx="22" cy="25" r="19" class="k-g"/><g transform="translate(.7 1.3)"><circle cx="22" cy="25" r="14" class="k-sh"/></g><circle cx="22" cy="25" r="14" class="k-c"/><g transform="translate(.7 1.3)"><path d="M22 16V25l6 4" class="k-shs"/></g><path d="M22 16V25l6 4" class="k-ds"/><g transform="translate(.7 1.3)"><circle cx="22" cy="25" r="2.8" class="k-sh"/></g><circle cx="22" cy="25" r="2.8" class="k-y"/></symbol>
+    <symbol id="p-code" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><circle cx="24" cy="24" r="21" class="k-sh"/></g><circle cx="24" cy="24" r="21" class="k-g"/><g transform="translate(.7 1.3)"><path d="M17 14C12 14 15 22 11 24 15 26 12 34 17 34M31 14C36 14 33 22 37 24 33 26 36 34 31 34" class="k-shs"/></g><path d="M17 14C12 14 15 22 11 24 15 26 12 34 17 34M31 14C36 14 33 22 37 24 33 26 36 34 31 34" class="k-cs"/><g transform="translate(.7 1.3)"><path d="M27 16 21 32" class="k-shs"/></g><path d="M27 16 21 32" class="k-ys"/></symbol>
+    <symbol id="p-logo" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><circle cx="24" cy="15" r="12" class="k-sh"/></g><circle cx="24" cy="15" r="12" class="k-y"/><g transform="translate(.7 1.3)"><path d="M3.500 18.700C11 17.300 18 19.500 24 25V45C18 39.500 11 37.600 3.400 39 2.600 39.100 2 38.600 2 37.800V20.400C2 19.500 2.600 18.900 3.500 18.700Z" class="k-sh"/></g><path d="M3.500 18.700C11 17.300 18 19.500 24 25V45C18 39.500 11 37.600 3.400 39 2.600 39.100 2 38.600 2 37.800V20.400C2 19.500 2.600 18.900 3.500 18.700Z" class="k-g"/><g transform="translate(.7 1.3)"><path d="M44.500 18.700C37 17.300 30 19.500 24 25V45C30 39.500 37 37.600 44.600 39 45.400 39.100 46 38.600 46 37.800V20.400C46 19.500 45.400 18.900 44.500 18.700Z" class="k-sh"/></g><path d="M44.500 18.700C37 17.300 30 19.500 24 25V45C30 39.500 37 37.600 44.600 39 45.400 39.100 46 38.600 46 37.800V20.400C46 19.500 45.400 18.900 44.500 18.700Z" class="k-m"/><g transform="translate(.7 1.3)"><path d="M38 38.300C26 36.500 14.500 35 16 31.200 17.200 28.300 24 29 24.800 25H23.200C22 27.300 10.500 27 9.500 31.700 8.700 36 19 38 24 45 28 41 33 39 38 38.300Z" class="k-sh"/></g><path d="M38 38.300C26 36.500 14.500 35 16 31.200 17.200 28.300 24 29 24.800 25H23.200C22 27.300 10.500 27 9.500 31.700 8.700 36 19 38 24 45 28 41 33 39 38 38.300Z" class="k-c"/></symbol>
+    <symbol id="p-book" viewBox="-1 -1 50 50"><g transform="translate(.7 1.3)"><path d="M2 11c8-3 16-2 22 2 6-4 14-5 22-2v31c-8-3-16-2-22 2-6-4-14-5-22-2Z" class="k-sh"/></g><path d="M2 11c8-3 16-2 22 2 6-4 14-5 22-2v31c-8-3-16-2-22 2-6-4-14-5-22-2Z" class="k-g"/><g transform="translate(.7 1.3)"><path d="M5 7c7-2 14-1 19 4v28c-5-4-12-5-19-3Z" class="k-sh"/></g><path d="M5 7c7-2 14-1 19 4v28c-5-4-12-5-19-3Z" class="k-c"/><g transform="translate(.7 1.3)"><path d="M43 7c-7-2-14-1-19 4v28c5-4 12-5 19-3Z" class="k-sh"/></g><path d="M43 7c-7-2-14-1-19 4v28c5-4 12-5 19-3Z" class="k-m"/><g transform="translate(.7 1.3)"><path d="M32 7.500 38 6.500V21l-3-2.500L32 21Z" class="k-sh"/></g><path d="M32 7.500 38 6.500V21l-3-2.500L32 21Z" class="k-y"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2.7 9 2.7 12 0v-5"/><path d="M22 10v6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 4 9.2 9.2 4 11l5.2 1.8L11 18l1.8-5.2L18 11l-5.2-1.8L11 4Z"/><path d="M19 3v4M17 5h4M19 17v4M17 19h4"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/></symbol>
+    <symbol id="i-path" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-4M13 17V8M18 17v-7"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6l8-3 8 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.500 14A8.500 8.500 0 1 1 10 3.500 7 7 0 0 0 20.500 14Z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.500 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 8h8M8 12h5"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4H9M2 14h2M20 14h2M9 13v2M15 13v2"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.500h.01M7 17.500h.01"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.500 5.500 3.500-5.500 3.500Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.500.500l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.500-.500l-3 3a5 5 0 0 0 7 7L12 19"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M15.500 14.500a6 6 0 1 0-7 0c.6.600 1 1.500 1 2.500h5c0-1 .4-1.900 1-2.500Z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 6h10M17 6h4M3 12h3M10 12h11M3 18h10M17 18h4M15 4v4M8 10v4M15 16v4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14M12 7a4 4 0 0 0-4-4H2v15h7a3 3 0 0 1 3 3 3 3 0 0 1 3-3h7V3h-6a4 4 0 0 0-4 4Z"/></symbol>
+  </svg>
+
   <!-- Visiteur non connecté : accueil, connexion, inscription -->
   <div id="public" class="hidden"></div>
 
   <!-- Étudiant connecté : menu latéral + contenu -->
   <div id="app" class="app hidden">
     <aside class="sidebar" id="sidebar">
-      <div class="brand"><div class="logo">S</div><div>SIE Learn<small>Intelligent Learning &amp; Recommendation</small></div></div>
-      <nav class="nav" id="nav">
-        <a href="#/dashboard" data-page="dashboard">Tableau de bord</a>
-        <a href="#/recos" data-page="recos">Recommandations</a>
-        <a href="#/catalog" data-page="catalog">Catalogue</a>
-        <a href="#/path" data-page="path">Parcours</a>
-        <a href="#/progress" data-page="progress">Progression et quiz</a>
-        <a href="#/history" data-page="history">Historique</a>
-        <a href="#/favorites" data-page="favorites">Favoris</a>
-        <div class="sep"></div>
-        <a href="#/profile" data-page="profile">Profil et préférences</a>
-        <a href="#/privacy" data-page="privacy">Confidentialité et données</a>
+      <div class="brand"><div class="logo"><svg class="paper" aria-hidden="true"><use href="#p-logo"/></svg></div><div>Bawsala<small>Master SIE · ENS Meknès</small></div></div>
+      <nav class="nav" id="nav" aria-label="Menu principal">
+        <p class="nav-title">Apprendre</p>
+        <a href="#/dashboard" data-page="dashboard"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Accueil</a>
+        <a href="#/recos" data-page="recos"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>Pour vous</a>
+        <a href="#/catalog" data-page="catalog"><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg>Catalogue</a>
+        <a href="#/path" data-page="path"><svg class="ico" aria-hidden="true"><use href="#i-path"/></svg>Mes parcours</a>
+        <p class="nav-title">Mon activité</p>
+        <a href="#/progress" data-page="progress"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Progression et quiz</a>
+        <a href="#/favorites" data-page="favorites"><svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg>Favoris</a>
+        <a href="#/history" data-page="history"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg>Historique</a>
+        <p class="nav-title">Paramètres</p>
+        <a href="#/profile" data-page="profile"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>Profil et préférences</a>
+        <a href="#/privacy" data-page="privacy"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Confidentialité</a>
       </nav>
-    </aside>
-    <main class="main" id="main">
-      <div class="topbar">
-        <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
-        <div id="hello" class="muted"></div>
-        <div class="row">
-          <button id="themeBtn" class="ghost" title="Mode clair / sombre" aria-label="Basculer le mode clair ou sombre">Clair / sombre</button>
-          <button id="logoutBtn">Se déconnecter</button>
-        </div>
+      <div class="account">
+        <div class="avatar" id="avatar" aria-hidden="true"></div>
+        <div id="hello"></div>
+        <button id="themeBtn" class="icon-btn" title="Mode clair / sombre" aria-label="Basculer le mode clair ou sombre"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <button id="logoutBtn" class="icon-btn" title="Se déconnecter" aria-label="Se déconnecter"><svg class="ico" aria-hidden="true"><use href="#i-logout"/></svg></button>
       </div>
-      <div id="view"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main" id="main">
+      <div class="topbar"><a class="brand" href="#/dashboard"><span class="logo"><svg class="paper" aria-hidden="true"><use href="#p-logo"/></svg></span>Bawsala</a></div>
+      <div id="view" tabindex="-1"></div>
     </main>
+    <nav class="tabbar" id="tabbar" aria-label="Navigation rapide">
+      <a href="#/dashboard" data-page="dashboard"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Accueil</a>
+      <a href="#/recos" data-page="recos"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>Pour vous</a>
+      <a href="#/catalog" data-page="catalog"><svg class="ico" aria-hidden="true"><use href="#i-library"/></svg>Catalogue</a>
+      <a href="#/path" data-page="path"><svg class="ico" aria-hidden="true"><use href="#i-path"/></svg>Parcours</a>
+      <button id="menuBtn" aria-label="Ouvrir le menu complet" aria-expanded="false" aria-controls="sidebar"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+    </nav>
   </div>
 
-  <dialog id="quizDlg">
-    <h3 id="quizTitle"></h3>
-    <form id="quizForm"></form>
-    <div id="quizResult"></div>
-    <div class="row" style="margin-top:14px">
-      <button class="primary" id="quizSubmit">Valider mes réponses</button>
-      <span class="spacer"></span>
-      <button id="quizClose">Fermer</button>
-    </div>
-  </dialog>
+  <dialog id="quizDlg" aria-labelledby="quizTitle"></dialog>
 </body>
 </html>

@@ -11,7 +11,7 @@ add("s3-701", LA, "Fondamentaux", "Handbook of Learning Analytics — Second edi
     desc="Ouvrage collectif en libre accès : méthodes, tableaux de bord, éthique, prédiction, apprentissage collaboratif.",
     kw="learning analytics handbook dashboards ethics prediction", prereq="Notions de statistiques",
     objectives="Situer les tableaux de bord et les modèles prédictifs dans le champ des learning analytics.",
-    skills="Analyse des traces d'apprentissage", activity="Lire le chapitre sur les tableaux de bord et critiquer le dashboard admin SIE-Learn.",
+    skills="Analyse des traces d'apprentissage", activity="Lire le chapitre sur les tableaux de bord et critiquer le dashboard admin Bawsala.",
     ref="Lang et al. (éd.), SoLAR, 2022", peer=True, verified=WEB, quality="A",
     quiz=[q("Les learning analytics visent à…", ["comprendre et améliorer l'apprentissage à partir des traces", "remplacer les enseignants", "noter automatiquement tous les examens"], 0),
           q("Un risque des tableaux de bord étudiants est…", ["d'induire des comparaisons démotivantes", "d'être toujours neutres", "de supprimer les données"], 0)])
@@ -41,7 +41,7 @@ add("s3-704", LA, "Outils", "Moodle — Analytics (documentation)", "https://doc
     desc="Modèles prédictifs intégrés à Moodle (étudiants à risque), indicateurs et cibles.",
     kw="moodle analytics prediction at-risk students", prereq="Usage d'un LMS",
     objectives="Décrire comment un LMS calcule des indicateurs prédictifs.", skills="Analytics dans un LMS",
-    activity="Lister les indicateurs Moodle qui existent aussi dans SIE-Learn.", quality="B",
+    activity="Lister les indicateurs Moodle qui existent aussi dans Bawsala.", quality="B",
     quiz=[q("Un modèle « étudiants à risque » cherche à…", ["repérer tôt un risque de décrochage", "classer les cours par prix", "supprimer des comptes"], 0),
           q("Un indicateur dans Moodle Analytics est…", ["une caractéristique calculée à partir des traces", "un mot de passe", "un thème graphique"], 0)])
 
@@ -113,7 +113,7 @@ add("s3-901", KT, "Modèles classiques", "Knowledge tracing: Modeling the acquis
     activity="Mettre à jour à la main P(maîtrise) après une bonne réponse avec des paramètres donnés.",
     ref="Corbett & Anderson, UMUAI 4(4), 1994", doi="10.1007/BF01099821", peer=True, free=False, verified=WEB, quality="A",
     quiz=[q("Le paramètre « guess » de BKT est…", ["la probabilité de répondre juste sans maîtriser", "la probabilité d'oublier", "le nombre d'essais"], 0),
-          q("Pourquoi SIE-Learn distingue-t-il complétion et maîtrise ?", ["Terminer une ressource ne prouve pas qu'elle est maîtrisée", "Les deux sont identiques", "La maîtrise ne se mesure pas"], 0)])
+          q("Pourquoi Bawsala distingue-t-il complétion et maîtrise ?", ["Terminer une ressource ne prouve pas qu'elle est maîtrisée", "Les deux sont identiques", "La maîtrise ne se mesure pas"], 0)])
 
 add("s3-902", KT, "Modèles profonds", "Deep Knowledge Tracing", "https://papers.neurips.cc/paper/2015/hash/bac9162b47c56fc8a4d2a519803d51b3-Abstract.html",
     lang="en", level="avancé", rtype="article publié", dur=60, institution="NeurIPS", authors="C. Piech et al.", year=2015,
@@ -140,7 +140,7 @@ add("s3-904", KT, "Modèles profonds", "Context-Aware Attentive Knowledge Tracin
     desc="Attention monotone avec décroissance temporelle et embeddings de type Rasch pour le knowledge tracing.",
     kw="AKT attention Rasch knowledge tracing", prereq="SAKT",
     objectives="Expliquer l'intérêt d'une décroissance de l'attention avec le temps.", skills="Knowledge tracing avancé",
-    activity="Relier la décroissance d'AKT au poids de récence 0,9^âge du profil SIE-Learn.", ref="Ghosh et al., KDD 2020", quality="A",
+    activity="Relier la décroissance d'AKT au poids de récence 0,9^âge du profil Bawsala.", ref="Ghosh et al., KDD 2020", quality="A",
     quiz=[q("La décroissance temporelle de l'attention modélise…", ["l'oubli", "la latence réseau", "la taille du vocabulaire"], 0),
           q("Le modèle de Rasch relie la réussite à…", ["la capacité de l'apprenant et la difficulté de la question", "l'heure de la journée", "la langue du navigateur"], 0)])
 
@@ -169,7 +169,7 @@ add("s3-1001", AIED, "Politiques publiques", "OECD Digital Education Outlook 202
     lang="en", level="intermédiaire", rtype="rapport institutionnel", dur=240, institution="OCDE", year=2023,
     desc="Panorama des écosystèmes numériques éducatifs : infrastructures, gouvernance des données, IA et outils d'apprentissage.",
     kw="OECD digital education ecosystems governance AI", prereq="Aucun",
-    objectives="Situer une plateforme comme SIE-Learn dans un écosystème numérique éducatif.", skills="Analyse de politiques éducatives",
+    objectives="Situer une plateforme comme Bawsala dans un écosystème numérique éducatif.", skills="Analyse de politiques éducatives",
     activity="Identifier dans le rapport un enjeu de gouvernance des données applicable au Maroc.", ref="OCDE, 2023", verified=WEB, quality="A",
     quiz=[q("Le rapport traite principalement…", ["des écosystèmes numériques de l'éducation", "de la blockchain financière", "de la vision par ordinateur"], 0),
           q("La gouvernance des données éducatives concerne…", ["qui collecte, accède et utilise les données, et à quelles fins", "uniquement le stockage physique", "le design des logos"], 0)])
@@ -180,7 +180,7 @@ add("s3-1002", AIED, "Éthique en éducation", "Recommendation on the Ethics of 
     desc="Premier cadre normatif mondial sur l'éthique de l'IA adopté par les États membres, avec des domaines d'action dont l'éducation.",
     kw="UNESCO ethics AI recommendation human rights", prereq="Aucun",
     objectives="Citer les valeurs et principes de la Recommandation et leur application en éducation.", skills="Éthique de l'IA",
-    activity="Relier trois principes de la Recommandation à des choix de SIE-Learn (consentement, explications, équité).",
+    activity="Relier trois principes de la Recommandation à des choix de Bawsala (consentement, explications, équité).",
     ref="UNESCO, Recommandation adoptée en novembre 2021", quality="A",
     quiz=[q("La Recommandation de l'UNESCO sur l'éthique de l'IA a été adoptée en…", ["2021", "1998", "2030"], 0),
           q("Un principe central de la Recommandation est…", ["le respect des droits humains et de la dignité", "la maximisation du profit", "l'absence de transparence"], 0)])
@@ -191,7 +191,7 @@ add("s3-1003", AIED, "Recherche", "Intelligent Tutoring Systems: A Comprehensive
     desc="Revue historique des systèmes tutoriels intelligents et de leurs composantes (modèle de l'apprenant, du domaine, pédagogique).",
     kw="intelligent tutoring systems survey learner model", prereq="Aucun",
     objectives="Décrire l'architecture classique d'un STI.", skills="Architecture des STI",
-    activity="Associer chaque module d'un STI à un composant de SIE-Learn.", verified=WEB, quality="B",
+    activity="Associer chaque module d'un STI à un composant de Bawsala.", verified=WEB, quality="B",
     quiz=[q("Un STI comporte classiquement…", ["un modèle du domaine, de l'apprenant et pédagogique", "uniquement un moteur de recherche", "aucun modèle"], 0),
           q("Le modèle de l'apprenant représente…", ["ce que l'apprenant sait et ne sait pas", "le prix des cours", "la configuration du serveur"], 0)])
 
@@ -213,7 +213,7 @@ add("s3-1102", ITS, "Conception", "Cognitive Tutors: Lessons Learned", "https://
     desc="Retour d'expérience sur dix ans de tuteurs cognitifs : principes de conception et résultats.",
     kw="cognitive tutors model tracing design principles", prereq="Notions de STI",
     objectives="Extraire des principes de conception de tuteurs.", skills="Conception pédagogique de STI",
-    activity="Choisir un principe et proposer son application dans un mini-quiz SIE-Learn.",
+    activity="Choisir un principe et proposer son application dans un mini-quiz Bawsala.",
     ref="Anderson et al., Journal of the Learning Sciences 4(2), 1995", doi="10.1207/s15327809jls0402_2", peer=True, free=False, quality="A",
     quiz=[q("Le « model tracing » consiste à…", ["suivre les étapes de l'élève avec un modèle cognitif", "tracer des graphiques", "compresser des vidéos"], 0),
           q("Un retour immédiat sur une erreur sert à…", ["corriger rapidement une conception erronée", "punir l'élève", "réduire la mémoire"], 0)])
@@ -237,7 +237,7 @@ add("s3-1202", PED, "Sciences de l'apprentissage", "Test-Enhanced Learning: Taki
     activity="Proposer une question de rappel pour une ressource que vous avez terminée.",
     ref="Roediger & Karpicke, Psychological Science 17(3), 2006", doi="10.1111/j.1467-9280.2006.01693.x", peer=True, free=False, quality="A",
     quiz=[q("L'effet de test montre que…", ["se tester améliore la mémorisation à long terme", "relire est toujours meilleur", "les tests nuisent à l'apprentissage"], 0),
-          q("Dans SIE-Learn, le mini-quiz sert à…", ["vérifier la compréhension, distincte de la simple lecture", "mesurer la latence", "remplacer le consentement"], 0)])
+          q("Dans Bawsala, le mini-quiz sert à…", ["vérifier la compréhension, distincte de la simple lecture", "mesurer la latence", "remplacer le consentement"], 0)])
 
 add("s3-1203", PED, "Sciences de l'apprentissage", "Active learning increases student performance in science, engineering, and mathematics",
     "https://doi.org/10.1073/pnas.1319030111", lang="en", level="intermédiaire", rtype="article publié", dur=45,

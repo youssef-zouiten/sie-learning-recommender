@@ -196,6 +196,9 @@ class SemanticIndex:
 def document(r: dict) -> str:
     """Texte riche d'une ressource pour l'index sémantique (V3 : compétences, objectifs, prérequis)."""
     text = " ".join(str(r.get(f) or "") for f in DOC_FIELDS)
+    # Le renommage du site (SIE-Learn -> Bawsala) ne doit pas déplacer les vecteurs pendant la collecte :
+    # l'index garde l'ancien nom, donc les recommandations restent identiques et comparables.
+    text = text.replace("Bawsala", "SIE-Learn")
     return text + f" theme_{r.get('theme')} format_{r.get('format')} lang_{r.get('lang')}"
 
 

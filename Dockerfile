@@ -1,4 +1,4 @@
-# Image de production SIE Learn (Render, runtime Docker). Python 3.11, PyTorch CPU uniquement.
+# Image de production Bawsala (Render, runtime Docker). Python 3.11, PyTorch CPU uniquement.
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PORT=10000
