@@ -105,8 +105,8 @@ add("s3-1501", MLOPS, "Principes", "MLOps: Continuous delivery and automation pi
     level="intermédiaire", rtype="guide pratique", dur=60, institution="Google Cloud",
     desc="Niveaux de maturité MLOps (0, 1, 2) : entraînement continu, validation des données et du modèle, registre, déploiement.",
     kw="MLOps continuous training validation registry", prereq="Notions de ML et de déploiement",
-    objectives="Situer SIE-Learn sur l'échelle de maturité MLOps.", skills="Conception d'un pipeline MLOps",
-    activity="Classer chaque brique de SIE-Learn (ETL, registre, validation, rollback) dans un niveau de maturité.", verified=WEB, quality="B",
+    objectives="Situer Bawsala sur l'échelle de maturité MLOps.", skills="Conception d'un pipeline MLOps",
+    activity="Classer chaque brique de Bawsala (ETL, registre, validation, rollback) dans un niveau de maturité.", verified=WEB, quality="B",
     quiz=[q("Au niveau 1 MLOps, le modèle est…", ["réentraîné automatiquement par un pipeline", "entraîné une seule fois à la main", "jamais évalué"], 0),
           q("Un registre de modèles sert à…", ["versionner, publier et revenir à un modèle antérieur", "stocker les mots de passe", "afficher le site"], 0)])
 
@@ -273,7 +273,7 @@ add("s3-1801", ETH, "Cadre marocain", "Loi n° 09-08 relative à la protection d
     desc="Texte de la loi marocaine sur la protection des données personnelles, cadre exigé par l'énoncé (consentement, droits d'accès, de rectification et d'opposition).",
     kw="loi 09-08 données personnelles consentement CNDP Maroc", prereq="Aucun",
     objectives="Identifier les droits des personnes et les obligations du responsable de traitement.", skills="Conformité juridique (notions)",
-    activity="Relier chaque droit de la loi à une fonction de la page « Confidentialité » de SIE-Learn.", verified=WEB, quality="A",
+    activity="Relier chaque droit de la loi à une fonction de la page « Confidentialité » de Bawsala.", verified=WEB, quality="A",
     quiz=[q("L'autorité de contrôle prévue par la loi 09-08 est…", ["la CNDP", "la CNIL", "l'UNESCO"], 0),
           q("Le consentement doit être…", ["libre, spécifique et éclairé", "implicite", "obtenu après la collecte"], 0)])
 
@@ -282,7 +282,7 @@ add("s3-1802", ETH, "Cadre européen", "Les fiches pratiques IA (CNIL)", "https:
     desc="Recommandations de la CNIL pour développer un système d'IA conforme au RGPD : finalité, base légale, minimisation, droits.",
     kw="CNIL RGPD IA finalité minimisation base légale", prereq="Notions de RGPD",
     objectives="Appliquer les principes de finalité et de minimisation à un système de recommandation.", skills="Protection des données dès la conception",
-    activity="Vérifier que chaque donnée collectée par SIE-Learn a une finalité documentée.", verified=WEB, quality="A",
+    activity="Vérifier que chaque donnée collectée par Bawsala a une finalité documentée.", verified=WEB, quality="A",
     quiz=[q("Le principe de minimisation impose de…", ["ne collecter que les données nécessaires à la finalité", "collecter un maximum de données", "garder les données indéfiniment"], 0),
           q("Une finalité doit être…", ["déterminée, explicite et légitime", "vague pour rester flexible", "secrète"], 0)])
 
@@ -301,7 +301,7 @@ add("s3-1804", ETH, "Cadre européen", "Guide d'auto-évaluation pour les systè
     desc="Grille d'auto-évaluation : objectifs, données, entraînement, mise en production, droits des personnes.",
     kw="CNIL auto-évaluation IA conformité", prereq="Aucun",
     objectives="Auditer un système d'IA à l'aide d'une grille structurée.", skills="Audit de conformité",
-    activity="Remplir trois questions de la grille pour SIE-Learn.", verified=WEB, quality="A",
+    activity="Remplir trois questions de la grille pour Bawsala.", verified=WEB, quality="A",
     quiz=[q("Un guide d'auto-évaluation sert à…", ["identifier les points de conformité à améliorer", "certifier légalement un système", "remplacer un juriste"], 0),
           q("La conformité complète d'un système…", ["nécessite une validation juridique appropriée", "est garantie par un test automatisé", "est automatique avec un consentement"], 0)])
 
@@ -360,7 +360,7 @@ add("r050", ETH, "Documentation", "Model Cards for Model Reporting", "https://ar
     authors="M. Mitchell et al.", year=2018,
     desc="Fiche standard d'un modèle : usage prévu, données, métriques désagrégées, limites, considérations éthiques.",
     kw="model card documentation fairness", prereq="Aucun",
-    objectives="Rédiger une Model Card pour le moteur de SIE-Learn.", skills="Documentation des modèles",
+    objectives="Rédiger une Model Card pour le moteur de Bawsala.", skills="Documentation des modèles",
     activity="Vérifier que MODEL_CARD.md distingue résultats offline, simulés et réels.",
     ref="Mitchell et al., ACM FAT* 2019", doi="10.1145/3287560.3287596", verified=WEB, quality="A",
     quiz=[q("Une Model Card contient notamment…", ["l'usage prévu et les limites du modèle", "le code source complet", "les mots de passe"], 0),
@@ -372,7 +372,7 @@ add("s3-1901", XAI, "Fondamentaux", "Interpretable Machine Learning (Christoph M
     desc="Livre en libre accès : modèles interprétables, importance des variables, LIME, valeurs de Shapley, exemples contrefactuels.",
     kw="interpretability LIME SHAP counterfactual feature importance", prereq="Bases du ML",
     objectives="Distinguer explications globales et locales.", skills="Explicabilité",
-    activity="Classer les explications de SIE-Learn (raisons, scores) en globales ou locales.", verified=WEB, quality="B",
+    activity="Classer les explications de Bawsala (raisons, scores) en globales ou locales.", verified=WEB, quality="B",
     quiz=[q("Une explication locale porte sur…", ["une prédiction particulière", "tout le modèle", "le jeu de données entier"], 0),
           q("Une explication contrefactuelle indique…", ["ce qui devrait changer pour obtenir un autre résultat", "le code du modèle", "la taille du modèle"], 0)])
 
@@ -402,7 +402,7 @@ add("s3-1904", XAI, "Recommandation explicable", "Explainable Recommendation: A 
     institution="arXiv", authors="Y. Zhang, X. Chen", year=2018,
     desc="Revue des méthodes d'explication en recommandation : explications par contenu, par voisins, textuelles, post-hoc.",
     kw="explainable recommendation survey post-hoc", prereq="Systèmes de recommandation",
-    objectives="Classer les explications de SIE-Learn selon la typologie de la revue.", skills="Recommandation explicable",
+    objectives="Classer les explications de Bawsala selon la typologie de la revue.", skills="Recommandation explicable",
     activity="Comparer une explication « proche de X que vous avez consulté » et une explication par profil.",
     ref="Zhang & Chen, Foundations and Trends in IR 14(1), 2020", quality="A",
     quiz=[q("Une explication « parce que vous avez aimé X » est de type…", ["basé sur l'historique (item-based)", "aléatoire", "démographique"], 0),
@@ -413,7 +413,7 @@ add("s3-1905", XAI, "Fondamentaux", "Explainable AI : principes (NIST IR 8312)",
     authors="P. J. Phillips et al.", year=2021,
     desc="Quatre principes d'une IA explicable : explication, pertinence pour l'utilisateur, exactitude de l'explication, limites de connaissance.",
     kw="explainable AI principles NIST meaningful accuracy limits", prereq="Aucun",
-    objectives="Évaluer les explications de SIE-Learn selon les quatre principes.", skills="Évaluation des explications",
+    objectives="Évaluer les explications de Bawsala selon les quatre principes.", skills="Évaluation des explications",
     activity="Vérifier qu'aucune explication de la plateforme n'affirme une information absente du profil.", ref="NIST IR 8312, 2021", quality="A",
     quiz=[q("Le principe « knowledge limits » demande que le système…", ["signale quand il sort de son domaine de compétence", "explique tout parfaitement", "cache ses limites"], 0),
           q("Une explication « exacte » doit…", ["refléter réellement le fonctionnement du système", "être la plus courte possible", "plaire à l'utilisateur"], 0)])
@@ -424,6 +424,6 @@ add("s3-1810", ETH, "Cadre européen", "IA : les grands principes pour se mettre
     desc="Synthèse courte des principes à respecter lors de la conception d'un système d'IA (finalité, base légale, minimisation, sécurité, droits).",
     kw="CNIL IA conformité principes RGPD", prereq="Aucun",
     objectives="Lister les principes de protection des données applicables à un projet d'IA.", skills="Protection des données (notions)",
-    activity="Associer chaque principe à une fonctionnalité de SIE-Learn (consentement, export, suppression).", verified=WEB, quality="A",
+    activity="Associer chaque principe à une fonctionnalité de Bawsala (consentement, export, suppression).", verified=WEB, quality="A",
     quiz=[q("La base légale d'un traitement doit être…", ["identifiée avant la collecte", "choisie après le déploiement", "facultative"], 0),
           q("La sécurité des données est…", ["une obligation du responsable de traitement", "optionnelle pour un prototype", "assurée par le navigateur seul"], 0)])

@@ -1,4 +1,4 @@
-"""API FastAPI de SIE Learn — Intelligent Learning & Recommendation Platform.
+"""API FastAPI de Bawsala — Intelligent Learning & Recommendation Platform.
 
 Points d'entrée demandés par l'énoncé : /recommend/{user_id}, /feedback, /admin/metrics.
 Les routes de l'espace étudiant sont ici ; celles de l'administrateur sont dans admin.py.
@@ -89,7 +89,7 @@ async def lifespan(_app):
     yield
 
 
-app = FastAPI(title="SIE Learn — Intelligent Learning & Recommendation Platform", lifespan=lifespan)
+app = FastAPI(title="Bawsala — Intelligent Learning & Recommendation Platform", lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -116,6 +116,8 @@ async def protect(request: Request, call_next):
         HTTP_STATS["5xx"] += 1
     elif response.status_code >= 400:
         HTTP_STATS["4xx"] += 1
+    if path in ("/", "/admin") or path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-cache"      # le navigateur revalide (304) : pas d'ancienne page après une mise à jour
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
@@ -320,6 +322,18 @@ def catalog_list(q: str = Query("", max_length=80), theme: str = "", level: str 
                  type: str = "", format: str = "", max_duration: int | None = Query(None, ge=1),
                  institution: str = Query("", max_length=80), free: bool | None = None, user=Depends(current_user)):
     return services.catalog_view(user["user_id"], q, theme, level, lang, type, format, max_duration, institution, free)
+
+
+@app.get("/api/preview")
+def preview(theme: str = Query(..., max_length=80), level: str = Query("", max_length=20),
+            lang: str = Query("", max_length=5)):
+    """Accueil public : trois ressources d'un thème, sans compte et sans rien enregistrer."""
+    return services.public_preview(theme, level, lang)
+
+
+@app.get("/api/preview/paths")
+def preview_paths():
+    return services.public_paths()
 
 
 @app.get("/api/items/{item_id}")

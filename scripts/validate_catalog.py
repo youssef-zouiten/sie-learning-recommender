@@ -1,4 +1,4 @@
-"""Validation du catalogue scientifique SIE-Learn.
+"""Validation du catalogue scientifique Bawsala.
 
 Usage (depuis le dossier plateforme/) :
     python scripts/validate_catalog.py                 # contrôles hors ligne seulement
@@ -40,7 +40,7 @@ LEVELS = {"débutant", "intermédiaire", "avancé"}
 EXCLUDED_DOMAINS = ("wikipedia.org",)
 ARABIC = re.compile(r"[\u0600-\u06FF]")
 DOI = re.compile(r"^10\.\d{4,9}/\S+$")
-USER_AGENT = "SIE-Learn-catalog-validator/3.0 (projet universitaire ; contrôle de liens)"
+USER_AGENT = "Bawsala-catalog-validator/3.0 (projet universitaire ; contrôle de liens)"
 QUIZ_MIN = 2          # minimum accepté (fiches ajoutées dans l'admin) ; le catalogue V3.2 en a 7 par ressource
 TIMEOUT_S = 15
 MIN_INTERVAL_PER_HOST_S = 1.0

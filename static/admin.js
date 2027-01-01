@@ -1,4 +1,4 @@
-/* SIE Learn — tableau de bord administrateur. Chaque onglet a sa fonction de rendu.
+/* Bawsala — tableau de bord administrateur. Chaque onglet a sa fonction de rendu.
    Les données affichées viennent uniquement de l'API (/admin/*) : aucune valeur inventée. */
 "use strict";
 
@@ -29,14 +29,24 @@ async function api(path, opts = {}) {
 
 function table(head, rows, numericFrom = 1) {
   if (!rows.length) return '<div class="empty">Pas encore de données.</div>';
-  return `<table><tr>${head.map((h, i) => `<th class="${i >= numericFrom ? "num" : ""}">${h}</th>`).join("")}</tr>
-    ${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i >= numericFrom ? "num" : ""}">${c}</td>`).join("")}</tr>`).join("")}</table>`;
+  return `<div class="tscroll"><table><tr>${head.map((h, i) => `<th class="${i >= numericFrom ? "num" : ""}">${h}</th>`).join("")}</tr>
+    ${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i >= numericFrom ? "num" : ""}">${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
 }
 
+/* Couleurs du site (émeraude, safran, menthe) au lieu des teintes par défaut de la bibliothèque. */
 function chart(id, config) {
   if (charts[id]) charts[id].destroy();
   const el = document.getElementById(id);
-  if (el && window.Chart) charts[id] = new Chart(el, config);
+  if (!el || !window.Chart) return;
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const colors = [css("--brand"), css("--cta"), css("--paper-m"), css("--paper-d"), css("--warn")];
+  Chart.defaults.color = css("--muted"); Chart.defaults.borderColor = css("--line"); Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  (config.data?.datasets || []).forEach((d, i) => {
+    const c = colors[i % colors.length];
+    if (d.backgroundColor == null) d.backgroundColor = config.type === "line" ? c : c;
+    if (d.borderColor == null && config.type === "line") d.borderColor = c;
+  });
+  charts[id] = new Chart(el, config);
 }
 
 /* ------------------------------------------------------------------ connexion */
@@ -45,6 +55,12 @@ function showLogin(msg) {
   $("#login").classList.remove("hidden");
   if (msg) $("#loginErr").innerHTML = `<div class="notice warn">${esc(msg)}</div>`;
 }
+$("#tokEye").onclick = () => {
+  const show = $("#token").type === "password";
+  $("#token").type = show ? "text" : "password";
+  $("#tokEye").textContent = show ? "Masquer" : "Afficher";
+  $("#tokEye").setAttribute("aria-pressed", String(show));
+};
 $("#loginForm").onsubmit = async (e) => {
   e.preventDefault();
   TOKEN = $("#token").value.trim();
@@ -63,8 +79,24 @@ async function load() {
 }
 
 async function render() {
-  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === TAB));
+  drawNav();
   try { await TABS[TAB](); } catch (e) { $("#content").innerHTML = `<div class="notice warn">${esc(e.message)}</div>`; }
+}
+
+/* ------------------------------------------------------------------ navigation à deux niveaux
+   Cinq sections ; chacune regroupe les écrans qui répondent à la même question. */
+const GROUPS = [
+  { id: "suivi", label: "Suivi", tabs: [["overview", "Vue générale"], ["monitoring", "Monitoring et Drift"]] },
+  { id: "modele", label: "Modèle", tabs: [["status", "Statut du modèle"], ["models", "Gestion des modèles"]] },
+  { id: "donnees", label: "Données", tabs: [["collection", "Collecte réelle"], ["catalog", "Catalogue"], ["etl", "Pipeline ETL"], ["exports", "Exports CSV"]] },
+  { id: "eval", label: "Évaluation", tabs: [["offline", "Offline"], ["online", "Online"], ["simulation", "Simulation"]] },
+  { id: "equite", label: "Comparaisons et équité", tabs: [["ab", "A/B Testing"], ["cohorts", "Comparaison TN/TA"], ["diversity", "Diversité et MMR"], ["fairness", "Équité"]] },
+];
+const groupOf = (t) => GROUPS.find((g) => g.tabs.some((x) => x[0] === t)) || GROUPS[0];
+function drawNav() {
+  const g = groupOf(TAB);
+  $("#groups").innerHTML = GROUPS.map((x) => `<button role="tab" data-group="${x.id}" class="${x === g ? "active" : ""}" aria-selected="${x === g}">${x.label}</button>`).join("");
+  $("#tabs").innerHTML = g.tabs.length > 1 ? g.tabs.map(([id, label]) => `<button data-tab="${id}" class="${id === TAB ? "active" : ""}" aria-current="${id === TAB}">${label}</button>`).join("") : "";
 }
 
 /* ------------------------------------------------------------------ onglets */
@@ -209,6 +241,8 @@ async function overview() {
   const users = (await api("/admin/users")).filter((u) => u.source === src || u.source === "legacy");
   const labels = Object.keys(M.timeline), types = [...new Set(labels.flatMap((d) => Object.keys(M.timeline[d])))];
   $("#content").innerHTML = `
+    <div class="notice ${M.alerts.length ? "warn" : "ok"}"><b>${M.alerts.length ? "Alertes en cours" : "Aucune alerte"}</b> (latence, dérive, ETL)${M.alerts.map((a) => `<br>${esc(a)}`).join("")}
+      <br><span class="small muted">Diagnostic SASRec : réel → ${esc(health.diagnostic.real || "")} · simulation → ${esc(health.diagnostic.simulation || "")}</span></div>
     <div class="kpis">
       <div class="kpi"><div class="v">${v.users}</div><div class="l">comptes (TN ${v.users_TN} · TA ${v.users_TA}) · consentis ${v.consented}</div></div>
       <div class="kpi"><div class="v">${v.active_users}</div><div class="l">étudiants actifs · objectif ${v.target.students}</div></div>
@@ -216,8 +250,6 @@ async function overview() {
       <div class="kpi"><div class="v ${o.latency_p95 > 100 ? "bad" : ""}">${f(o.latency_p95, 1)} ms</div><div class="l">latence P95 (${o.requests} listes servies)</div></div>
       <div class="kpi"><div class="v" style="font-size:1rem">${esc(health.models.real)}</div><div class="l">modèle servi aux étudiants réels</div></div>
     </div>
-    <div class="panel">${M.alerts.length ? M.alerts.map((a) => `<div class="notice warn">Alerte : ${esc(a)}</div>`).join("") : '<span class="small">Aucune alerte (latence, dérive, ETL).</span>'}
-      <p class="small muted" style="margin:8px 0 0">Diagnostic SASRec : réel → ${esc(health.diagnostic.real || "")} · simulation → ${esc(health.diagnostic.simulation || "")}</p></div>
     <div class="panel"><h2>Activité par heure</h2>${labels.length ? '<canvas id="cTime"></canvas>' : '<div class="empty">Aucune interaction.</div>'}</div>
     <div class="panel"><h2>Interactions par type</h2>${table(["Type", "Nombre"], Object.entries(v.by_type).map(([k, n]) => [esc(k), n]))}</div>
     <div class="panel"><h2>Comptes et provenance</h2>
@@ -490,6 +522,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.documentElement.dataset.theme = localStorage.getItem("sie_theme") || "light";
   $("#themeBtn").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; localStorage.setItem("sie_theme", t); };
   $("#tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) { TAB = b.dataset.tab; render(); } };
+  $("#groups").onclick = (e) => { const b = e.target.closest("button"); if (b) { TAB = GROUPS.find((g) => g.id === b.dataset.group).tabs[0][0]; render(); } };
   $("#source").onchange = load;
   $("#kfilter").onchange = load;
   $("#refresh").onclick = load;

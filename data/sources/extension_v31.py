@@ -21,7 +21,7 @@ add("s31-001", ETH, "Cadre européen", "Règlement (UE) 2016/679 — Règlement 
     kw="RGPD consentement droit à l'effacement article 17 minimisation", prereq="Aucun",
     objectives="Relier le consentement, le droit à l'effacement et la minimisation aux mécanismes de la plateforme.",
     skills="Conformité (notions juridiques)",
-    activity="Lire les articles 7 et 17 et lister ce que SIE-Learn purge lors d'un retrait du consentement.",
+    activity="Lire les articles 7 et 17 et lister ce que Bawsala purge lors d'un retrait du consentement.",
     ref="Règlement (UE) 2016/679 du 27 avril 2016", verified=WEB31, quality="A",
     quiz=[q("L'article 17 du RGPD porte sur…", ["le droit à l'effacement", "la portabilité des modèles", "la latence des API"], 0),
           q("Le consentement au sens du RGPD doit être…", ["libre, spécifique, éclairé et univoque", "tacite", "définitif"], 0)])
@@ -33,7 +33,7 @@ add("s31-002", ETH, "Cadre européen", "Règlement (UE) 2024/1689 sur l'intellig
     kw="AI Act règlement IA haut risque éducation transparence", prereq="Notions de RGPD",
     objectives="Situer un système de recommandation éducatif dans la classification des risques du règlement.",
     skills="Analyse réglementaire de systèmes d'IA",
-    activity="Lire l'annexe III (éducation) et argumenter si SIE-Learn relève ou non d'un usage à haut risque.",
+    activity="Lire l'annexe III (éducation) et argumenter si Bawsala relève ou non d'un usage à haut risque.",
     ref="Règlement (UE) 2024/1689 du 13 juin 2024", verified=WEB31, quality="A",
     quiz=[q("Le règlement européen sur l'IA classe les systèmes…", ["selon leur niveau de risque", "selon leur langage de programmation", "selon leur coût"], 0),
           q("Une obligation de transparence vise à…", ["informer les personnes qu'elles interagissent avec une IA", "publier le code source", "supprimer les journaux"], 0)])
@@ -56,7 +56,7 @@ add("s31-004", ETH, "Anonymisation", "L'anonymisation de données personnelles (
     desc="Différence entre anonymisation et pseudonymisation, critères d'individualisation, de corrélation et d'inférence.",
     kw="anonymisation pseudonymisation ré-identification données personnelles", prereq="Aucun",
     objectives="Distinguer une donnée pseudonymisée (toujours personnelle) d'une donnée anonymisée.",
-    skills="Protection des données dans les pipelines", activity="Classer les snapshots HMAC de l'ETL SIE-Learn : pseudonymisés ou anonymes ?",
+    skills="Protection des données dans les pipelines", activity="Classer les snapshots HMAC de l'ETL Bawsala : pseudonymisés ou anonymes ?",
     verified=WEB31, quality="A",
     quiz=[q("Des données pseudonymisées par HMAC sont…", ["toujours des données personnelles", "anonymes", "hors du champ du RGPD"], 0),
           q("Un critère d'anonymisation de la CNIL est l'impossibilité…", ["d'individualiser une personne", "de compresser le fichier", "de trier les lignes"], 0)])
@@ -69,7 +69,7 @@ add("s31-005", ETH, "Anonymisation", "Recherche scientifique (hors santé) : enj
     kw="recherche scientifique pseudonymisation anonymisation garanties", prereq="Notions de données personnelles (fiche CNIL sur l'anonymisation)",
     objectives="Appliquer les recommandations de la CNIL à une collecte de données d'étudiants dans un mémoire.",
     skills="Gouvernance des données de recherche",
-    activity="Rédiger le paragraphe « protection des données » du rapport de collecte réelle SIE-Learn.",
+    activity="Rédiger le paragraphe « protection des données » du rapport de collecte réelle Bawsala.",
     verified=WEB31, quality="A",
     quiz=[q("La pseudonymisation réduit…", ["le risque en cas de fuite, sans rendre les données anonymes", "le volume de données à zéro", "l'obligation d'information"], 0),
           q("Pour publier un jeu de données de recherche ouvert, il faut en principe…", ["l'anonymiser", "le pseudonymiser seulement", "le chiffrer avec un mot de passe public"], 0)])
@@ -81,7 +81,7 @@ add("s31-006", ETH, "Anonymisation", "Pseudonymisation : techniques et bonnes pr
     desc="Rapport technique : compteurs, générateurs aléatoires, fonctions de hachage à clé (HMAC), chiffrement, et attaques par ré-identification.",
     kw="pseudonymisation HMAC hachage clé attaque dictionnaire", prereq="Notions de données personnelles (fiche CNIL sur l'anonymisation)",
     objectives="Justifier le choix d'un HMAC à clé secrète plutôt qu'un hachage simple pour pseudonymiser des identifiants.",
-    skills="Pseudonymisation technique", activity="Comparer le HMAC de l'ETL SIE-Learn aux techniques décrites et identifier le secret à protéger.",
+    skills="Pseudonymisation technique", activity="Comparer le HMAC de l'ETL Bawsala aux techniques décrites et identifier le secret à protéger.",
     verified=WEB31, quality="A",
     quiz=[q("Un hachage sans clé d'un identifiant court est vulnérable…", ["à une attaque par dictionnaire", "à une panne de disque", "au surapprentissage"], 0),
           q("Avec un HMAC, la sécurité repose sur…", ["le secret de la clé", "la longueur du nom de fichier", "le format CSV"], 0)])
@@ -94,7 +94,7 @@ add("s31-007", AIED, "Politiques publiques", "Perspectives de l'OCDE sur l'éduc
     kw="éducation numérique écosystème gouvernance données équité", prereq="Aucun", doi="10.1787/78afb124-fr",
     objectives="Situer une plateforme de recommandation dans un écosystème numérique éducatif national.",
     skills="Analyse des politiques éducatives numériques",
-    activity="Relever dans le rapport deux conditions de confiance et vérifier si SIE-Learn les satisfait.",
+    activity="Relever dans le rapport deux conditions de confiance et vérifier si Bawsala les satisfait.",
     ref="OCDE (2024), Perspectives de l'OCDE sur l'éducation numérique 2023", verified=WEB31, quality="A",
     quiz=[q("Un écosystème numérique éducatif « efficace » doit notamment être…", ["fiable, utile et équitable", "entièrement privé", "sans données"], 0),
           q("Un DOI OCDE se termine par « -fr » pour indiquer…", ["l'édition française", "une prépublication", "une erreur"], 0)])
@@ -106,7 +106,7 @@ add("s31-008", AIED, "Politiques publiques", "الذكاء الاصطناعي و
     kw="الذكاء الاصطناعي التعليم السياسات اليونسكو", prereq="Aucun",
     objectives="فهم الفرص والمخاطر المرتبطة باستخدام الذكاء الاصطناعي في التعليم.",
     skills="Analyse des politiques d'IA en éducation",
-    activity="Résumer en arabe deux recommandations du guide et les relier à une fonction de SIE-Learn.",
+    activity="Résumer en arabe deux recommandations du guide et les relier à une fonction de Bawsala.",
     verified=WEB31, quality="A",
     quiz=[q("يهدف هذا الدليل أساسا إلى مساعدة…", ["واضعي السياسات التعليمية", "مطوري الألعاب", "شركات الإعلان"], 0),
           q("من مخاطر استخدام الذكاء الاصطناعي في التعليم التي يناقشها الدليل…", ["انتهاك خصوصية بيانات المتعلمين", "زيادة سرعة الإنترنت", "انخفاض أسعار الحواسيب"], 0)])
@@ -130,7 +130,7 @@ add("s31-010", MLOPS, "Bonnes pratiques", "Bonnes pratiques d'ingénierie du ML 
     desc="Version française officielle des règles d'ingénierie du ML : premier pipeline, métriques, biais entraînement / production.",
     kw="ingénierie ML pipeline métriques biais entraînement production", prereq="Bases du ML",
     objectives="Appliquer les premières règles (pipeline simple, métriques, surveillance) à un système de recommandation.",
-    skills="Conception de systèmes ML", activity="Associer trois règles aux choix de déploiement de SIE-Learn (porte de publication, rollback).",
+    skills="Conception de systèmes ML", activity="Associer trois règles aux choix de déploiement de Bawsala (porte de publication, rollback).",
     verified=WEB31, quality="A",
     quiz=[q("La règle n° 1 recommande…", ["de ne pas hésiter à lancer un produit sans ML", "d'utiliser toujours un réseau profond", "d'éviter les métriques"], 0),
           q("Le biais entraînement / production (training-serving skew) désigne…", ["un écart entre les données d'entraînement et celles vues en production", "une erreur de syntaxe", "un problème d'affichage"], 0)])
@@ -141,7 +141,7 @@ add("s31-011", MLOPS, "Bonnes pratiques", "قواعد تعلُّم الآلة: �
     desc="Version arabe officielle des « Rules of Machine Learning » de Google.",
     kw="هندسة تعلم الآلة أفضل الممارسات مقاييس", prereq="أساسيات تعلم الآلة",
     objectives="تطبيق القواعد الأولى لبناء نظام تعلم آلي في الإنتاج.", skills="Conception de systèmes ML",
-    activity="Choisir en arabe trois règles et les relier au pipeline de SIE-Learn.", verified=WEB31, quality="A",
+    activity="Choisir en arabe trois règles et les relier au pipeline de Bawsala.", verified=WEB31, quality="A",
     quiz=[q("قبل استخدام تعلم الآلة يُنصح بـ…", ["بناء خط معالجة بسيط ومقاييس واضحة", "جمع أكبر نموذج ممكن", "تجاهل المراقبة"], 0),
           q("مراقبة النموذج بعد النشر ضرورية لأن…", ["البيانات قد تتغير مع الزمن", "النموذج لا يتغير أبدا", "الخادم لا يتعطل"], 0)])
 
@@ -151,7 +151,7 @@ add("s31-012", MLOPS, "Gestion de projet", "مراحل تطوير تعلُّم �
     desc="Version arabe officielle : phases d'un projet ML (idéation, expérimentation, mise en production) et incertitude associée.",
     kw="إدارة مشاريع تعلم الآلة مراحل التطوير", prereq="Aucun",
     objectives="التمييز بين مرحلة التجريب ومرحلة الإنتاج في مشروع تعلم آلي.", skills="Gestion de projet ML",
-    activity="Situer en arabe l'état actuel de SIE-Learn (collecte réelle) dans ces phases.", verified=WEB31, quality="B",
+    activity="Situer en arabe l'état actuel de Bawsala (collecte réelle) dans ces phases.", verified=WEB31, quality="B",
     quiz=[q("تتميز مشاريع تعلم الآلة عن البرمجيات التقليدية بـ…", ["قدر أكبر من عدم اليقين", "غياب البيانات", "عدم الحاجة للاختبار"], 0),
           q("المرحلة التي يُختبر فيها النموذج على بيانات حقيقية تسبق…", ["النشر في الإنتاج", "صياغة المشكلة", "جمع الأفكار"], 0)])
 
@@ -184,7 +184,7 @@ add("s31-015", ML, "Fondamentaux", "مقدّمة عن تعلُّم الآلة (G
     desc="Cours d'introduction officiel en arabe : apprentissage supervisé, non supervisé, par renforcement et IA générative.",
     kw="مقدمة تعلم الآلة التعلم الخاضع للإشراف", prereq="Aucun",
     objectives="التمييز بين أنواع تعلم الآلة الرئيسية.", skills="Culture ML de base",
-    activity="Classer en arabe la tâche de SIE-Learn (prédiction de la prochaine ressource) dans une famille d'apprentissage.",
+    activity="Classer en arabe la tâche de Bawsala (prédiction de la prochaine ressource) dans une famille d'apprentissage.",
     verified=WEB31, quality="B",
     quiz=[q("في التعلم الخاضع للإشراف تكون البيانات…", ["مصنفة بعلامات", "بدون أي علامات", "صورا فقط"], 0),
           q("التوصية بالمورد التالي مثال على…", ["التنبؤ من بيانات سابقة", "ضغط الملفات", "التشفير"], 0)])
@@ -195,7 +195,7 @@ add("s31-016", ML, "Fondamentaux", "وضع إطار لمشكلة تعلُّم ا
     desc="Cours officiel en arabe : passer d'un besoin à une tâche ML, choisir la sortie du modèle et la métrique de succès.",
     kw="صياغة المشكلة تعلم الآلة مقاييس النجاح", prereq="مقدّمة عن تعلُّم الآلة",
     objectives="صياغة مشكلة التوصية كمسألة تعلم آلي مع مقياس نجاح واضح.", skills="Cadrage de projet ML",
-    activity="Formuler en arabe l'objectif de SIE-Learn et sa métrique (nDCG@10) selon la démarche du cours.",
+    activity="Formuler en arabe l'objectif de Bawsala et sa métrique (nDCG@10) selon la démarche du cours.",
     verified=WEB31, quality="B",
     quiz=[q("أول خطوة في وضع إطار للمشكلة هي…", ["فهم الهدف والمشكلة", "اختيار أكبر نموذج", "شراء خوادم"], 0),
           q("مقياس النجاح يجب أن يكون…", ["قابلا للقياس ومرتبطا بالهدف", "غامضا", "غير مرتبط بالمستخدم"], 0)])
@@ -249,7 +249,7 @@ add("s31-021", ST, "Apprentissage statistique", "Apprentissage statistique — i
     desc="Vignette de cours en français : risque, sur-apprentissage, validation croisée, choix de modèle.",
     kw="apprentissage statistique validation croisée risque sur-apprentissage", prereq="Statistiques de base",
     objectives="Expliquer l'arbitrage biais / variance et le rôle d'un échantillon de test.", skills="Évaluation de modèles",
-    activity="Relier le protocole leave-last-out de SIE-Learn aux principes de séparation apprentissage / test.",
+    activity="Relier le protocole leave-last-out de Bawsala aux principes de séparation apprentissage / test.",
     verified=WEB31, quality="B",
     quiz=[q("La validation croisée sert à…", ["estimer l'erreur de généralisation", "augmenter la taille du jeu d'entraînement", "supprimer les valeurs manquantes"], 0),
           q("Un modèle trop complexe risque…", ["le sur-apprentissage", "le sous-apprentissage systématique", "une erreur de syntaxe"], 0)])
@@ -260,7 +260,7 @@ add("s31-022", ML, "Outils", "Tutoriel : apprentissage statistique avec Python e
     desc="Tutoriel en français : pandas, scikit-learn, pipelines de modélisation et comparaison de méthodes.",
     kw="python scikit-learn pandas tutoriel", prereq="Python",
     objectives="Construire et comparer des modèles avec scikit-learn.", skills="scikit-learn",
-    activity="Reproduire le TF-IDF + LSA de SIE-Learn avec scikit-learn en suivant le tutoriel.",
+    activity="Reproduire le TF-IDF + LSA de Bawsala avec scikit-learn en suivant le tutoriel.",
     verified=WEB31, quality="B",
     quiz=[q("Dans scikit-learn, la méthode fit()…", ["entraîne un estimateur", "affiche un graphique", "supprime les données"], 0),
           q("Un Pipeline scikit-learn permet…", ["d'enchaîner prétraitements et modèle", "de déployer sur Render", "de chiffrer un fichier"], 0)])
@@ -270,7 +270,7 @@ add("s31-023", DE, "Programmation Python", "Le tutoriel Python (documentation of
     institution="Python Software Foundation",
     desc="Traduction française officielle du tutoriel Python : structures de données, modules, exceptions, classes.",
     kw="python tutoriel structures de données modules", prereq="Aucun",
-    objectives="Maîtriser les bases du langage utilisées par l'ETL et l'API de SIE-Learn.", skills="Programmation Python",
+    objectives="Maîtriser les bases du langage utilisées par l'ETL et l'API de Bawsala.", skills="Programmation Python",
     activity="Lire le chapitre sur les exceptions et repérer la gestion du KeyError('ts') corrigée dans l'ETL.",
     verified=WEB31, quality="A",
     quiz=[q("Un KeyError est levé quand…", ["une clé absente est lue dans un dictionnaire", "un fichier est trop gros", "le réseau est lent"], 0),
